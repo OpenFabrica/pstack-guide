@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pstack skill 使用教程</title>
+<meta name="description" content="pstack 47 个 Claude Code skill 的中文使用教程：每个 skill 做什么、什么时候用、怎么输入、会得到什么。">
+<meta property="og:title" content="pstack skill 使用教程">
+<meta property="og:description" content="pstack 47 个 Claude Code skill 的中文使用教程，附一个完整的修 bug 示例。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@daveylan2">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --line: #e6e1d8;
+  --accent: #b4532a;
+  --code-bg: #f3f0ea;
+  --auto: #2f7d4f;
+  --auto-bg: #e3f2e8;
+  --manual: #3d5a9e;
+  --manual-bg: #e6ecf8;
+  --leaf: #7a5a12;
+  --leaf-bg: #f6edd5;
+  --warn-bg: #fdf1e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a18;
+    --panel: #242320;
+    --text: #ebe7e0;
+    --muted: #a39d93;
+    --line: #3a3833;
+    --accent: #e08a5f;
+    --code-bg: #2e2c28;
+    --auto: #7fd19e;
+    --auto-bg: #1f3a29;
+    --manual: #9db5ec;
+    --manual-bg: #26304a;
+    --leaf: #e3c27a;
+    --leaf-bg: #3b3220;
+    --warn-bg: #3a2a1f;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  font-size: 14px;
+}
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0 3px 10px; border-left: 2px solid transparent; }
+nav.toc a:hover { color: var(--text); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+nav.toc .group { margin: 14px 0 4px; font-weight: 600; color: var(--text); }
+main { min-width: 0; }
+h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; margin: 0; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+.author {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 22px 24px 18px;
+  margin-bottom: 36px;
+}
+.author a { color: inherit; }
+.author-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700;
+}
+.author-id { flex: 1; min-width: 200px; }
+.author-name { font-size: 22px; font-weight: 700; line-height: 1.3; }
+.author-org { color: var(--muted); font-size: 14px; }
+.author-org a { color: var(--accent); text-decoration: none; }
+.follow {
+  background: #000; color: #fff !important;
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 10px 18px; border-radius: 999px; white-space: nowrap;
+}
+.follow:hover { background: #333; }
+@media (prefers-color-scheme: dark) {
+  .follow { background: #fff; color: #000 !important; }
+  .follow:hover { background: #ddd; }
+}
+.featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 14px; }
+.project {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.project:hover { border-color: var(--accent); transform: translateY(-2px); }
+.project-name { font-size: 18px; font-weight: 700; }
+.project p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 6px 0 8px; flex: 1; }
+.lang { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--code-bg); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.site { font-size: 13px; color: var(--accent); }
+.more-projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; font-size: 14px; color: var(--muted); }
+.more-projects a { color: var(--text); font-weight: 600; margin-right: 8px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.more-projects a:hover { border-color: var(--accent); }
+nav.toc .toc-follow { color: var(--accent); font-weight: 600; margin-bottom: 10px; border-left-color: var(--accent); }
+@media (max-width: 860px) {
+  .featured, .more-projects { grid-template-columns: 1fr; }
+}
+code { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 12px; }
+pre code { background: none; padding: 0; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+table:not(#principles) td code { white-space: nowrap; }
+#principles td code { word-break: break-all; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.auto { color: var(--auto); background: var(--auto-bg); }
+.badge.manual { color: var(--manual); background: var(--manual-bg); }
+.badge.leaf { color: var(--leaf); background: var(--leaf-bg); }
+.badge.local { color: var(--accent); background: var(--warn-bg); }
+.note { background: var(--warn-bg); border-radius: 8px; padding: 12px 16px; margin: 12px 0 16px; }
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 12px 0;
+}
+.search input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.card header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.card h3 code { font-size: 17px; background: none; padding: 0; }
+.card dl { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 14px; }
+.card dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.card dd { margin: 0; }
+.card dd pre { margin: 0; }
+.card ul { margin: 0; padding-left: 20px; }
+.credit { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.credit a { color: var(--accent); }
+.empty { display: none; color: var(--muted); padding: 24px 0; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 22px; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px;
+}
+.out { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { display: none; }
+  .card dl { grid-template-columns: 1fr; }
+  .card dt { padding-top: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <a class="toc-follow" href="https://x.com/daveylan2" target="_blank" rel="noopener">𝕏 @daveylan2</a>
+  <a href="#start">开始之前</a>
+  <a href="#pick">按目的选 skill</a>
+  <a href="#walkthrough">完整示例</a>
+  <div class="group">skill 详解</div>
+  <a href="#g-hub">总入口</a>
+  <a href="#g-design">设计和决策</a>
+  <a href="#g-understand">理解改动</a>
+  <a href="#g-verify">验证和测试</a>
+  <a href="#g-clean">代码清理和仓库治理</a>
+  <a href="#g-write">写作</a>
+  <a href="#g-progress">会话和进度</a>
+  <a href="#g-principles">24 条原则</a>
+  <a href="#cost">省上下文的用法</a>
+</nav>
+
+<main>
+<section class="author" aria-label="作者">
+  <div class="author-head">
+    <div class="avatar" aria-hidden="true">M</div>
+    <div class="author-id">
+      <div class="author-name">Mike</div>
+      <div class="author-org">开源组织 <a href="https://github.com/OpenFabrica" target="_blank" rel="noopener">OpenFabrica</a> · <a href="https://openfabrica.dev" target="_blank" rel="noopener">openfabrica.dev</a></div>
+    </div>
+    <a class="follow" href="https://x.com/daveylan2" target="_blank" rel="noopener">在 𝕏 上关注 @daveylan2</a>
+  </div>
+  <div class="featured">
+    <a class="project" href="https://github.com/OpenFabrica/aster" target="_blank" rel="noopener">
+      <div class="project-name">Aster <span class="lang">Swift</span></div>
+      <p>macOS 原生终端工作区。标签、分屏、文件、编辑器和预览在一个窗口里，基于 Ghostty。适合同时管理多个 Claude Code 和 Codex 会话：agent 能读隔壁 pane 的输出，也能给另一个 agent 发提示词。</p>
+      <span class="site">aster.foo</span>
+    </a>
+    <a class="project" href="https://github.com/OpenFabrica/glimmer" target="_blank" rel="noopener">
+      <div class="project-name">Glimmer 微明 <span class="lang">Rust</span></div>
+      <p>跨平台输入法。每个候选词旁边显示译文，打字的同时学外语。停手 0.1 秒就把整句改对。</p>
+      <span class="site">glimmerinput.app</span>
+    </a>
+  </div>
+  <ul class="more-projects">
+    <li><a href="https://github.com/OpenFabrica/tidy" target="_blank" rel="noopener">tidy</a>macOS 磁盘清理，删除前先列出全部内容</li>
+    <li><a href="https://github.com/OpenFabrica/mailfabrica" target="_blank" rel="noopener">mailfabrica</a>桌面邮件客户端，支持多账号、AI 助手、CLI 和 MCP</li>
+    <li><a href="https://github.com/OpenFabrica/piesi" target="_blank" rel="noopener">piesi</a>macOS 原生压缩和解压应用，Rust 核心</li>
+    <li><a href="https://github.com/OpenFabrica/gridfabrica" target="_blank" rel="noopener">gridfabrica</a>纯 Rust 电子表格，桌面和网页都能用</li>
+    <li><a href="https://github.com/OpenFabrica/wordfabrica" target="_blank" rel="noopener">wordfabrica</a>纯 Rust 文字处理，读写 .docx</li>
+  </ul>
+</section>
+
+<h1>pstack skill 使用教程</h1>
+<p class="lead">本页介绍 Mike 维护的 pstack 精选版里的 47 个 skill：每个 skill 做什么、什么时候用、怎么输入，以及你会得到什么。最后用一个修 bug 的例子把它们串起来。</p>
+
+<h2 id="start">开始之前</h2>
+<p>pstack 的 skill 有三种调用方式。frontmatter 里的 <code>disable-model-invocation</code> 决定一个 skill 属于哪一种。</p>
+<table>
+  <tr><th>方式</th><th>怎么调用</th><th>包含</th></tr>
+  <tr><td><span class="badge auto">自动</span></td><td>输入 <code>/名字</code> 调用，或者直接用自然语言提问，模型看到匹配的问题会自己调用。上游 pstack 里这两个也只能手动调用，自动触发是本仓库独立维护的改动。</td><td><code>blast-radius</code>、<code>why</code></td></tr>
+  <tr><td><span class="badge manual">手动</span></td><td>输入 <code>/名字</code>，后面接任务描述。</td><td>其余 21 个工作流 skill</td></tr>
+  <tr><td><span class="badge leaf">原则</span></td><td>通常由 <code>poteto-mode</code> 按需读取。也可以手动输入 <code>/principle-名字</code>，让模型按这条原则审查当前工作。</td><td>24 个 <code>principle-*</code></td></tr>
+</table>
+<p>本页说的“本仓库”指 Mike 维护的这份精选版。它基于上游 pstack，针对 Claude Code 做了适配。自动 skill 的描述常驻每个会话的上下文，所以只保留了两个。手动 skill 只在你调用时才读入正文。</p>
+<div class="note">pstack 原本是给 Cursor 写的。多数 skill 开头会要求先读 <code>~/.claude/docs/harness/claude-code.md</code>，这份适配说明把 Cursor 的工具名对应到 Claude Code。遇到 Cursor 专有的功能时，skill 会输出一行 <code>Skipped in Claude Code</code>，然后继续。</div>
+
+<h2 id="pick">按目的选 skill</h2>
+<table>
+  <tr><th>我想……</th><th>用</th></tr>
+  <tr><td>把一个多步任务从头做到开 PR</td><td><code>/poteto-mode</code></td></tr>
+  <tr><td>知道代码为什么是现在这样</td><td><code>/why</code></td></tr>
+  <tr><td>知道改动会弄坏什么</td><td><code>/blast-radius</code></td></tr>
+  <tr><td>修 bug 时先写失败的测试</td><td><code>/tdd</code></td></tr>
+  <tr><td>写代码前定下类型和模块边界</td><td><code>/architect</code></td></tr>
+  <tr><td>让几个模型各做一版再挑最好的</td><td><code>/arena</code></td></tr>
+  <tr><td>把一批相同的检查分给多个 worker</td><td><code>/swarm</code></td></tr>
+  <tr><td>让别人尽力攻破我的改动</td><td><code>/interrogate</code></td></tr>
+  <tr><td>做一个没有现成流程的大型任务</td><td><code>/figure-it-out</code></td></tr>
+  <tr><td>让需求更有深度</td><td><code>/sharpen</code></td></tr>
+  <tr><td>核对一个性能数字是否可信</td><td><code>/benchmark-checklist</code></td></tr>
+  <tr><td>证明并发或状态机不会出错</td><td><code>/create-formal-verification-skill</code>、<code>/statechart</code></td></tr>
+  <tr><td>删掉多余注释</td><td><code>/no-comments</code></td></tr>
+  <tr><td>让 agent 不再重复同一个错误</td><td><code>/correct</code></td></tr>
+  <tr><td>去掉文字里的 AI 腔</td><td><code>/unslop</code></td></tr>
+  <tr><td>写文档、PR 描述或提交信息</td><td><code>/technical-writing</code></td></tr>
+  <tr><td>离开一阵后了解进度</td><td><code>/ketchup</code></td></tr>
+  <tr><td>给长任务留一份可审计的决策记录</td><td><code>/show-me-your-work</code></td></tr>
+</table>
+
+<h2 id="walkthrough">完整示例：修复重复退款</h2>
+<p>这一节是教学用的虚构场景。输出是示意，不是真实运行的结果。目的是让你看到几个 skill 在一次任务里怎样配合。</p>
+<p>场景：支付网关会重试退款回调。用户反馈偶尔被退了两次款。</p>
+<ol class="steps">
+  <li>
+    <p><strong>先弄清历史。</strong></p>
+    <pre><code>/why 退款回调为什么没有用幂等键？当初是怎么考虑的？</code></pre>
+    <p class="out">你会得到：引用相关提交和 PR 讨论里作者的原话。推断会标成推断。记录里找不到答案的部分会直接说明。</p>
+  </li>
+  <li>
+    <p><strong>确认需求没有理解偏。</strong>任务较大时，先让模型复述一遍。</p>
+    <pre><code>/in-your-own-words</code></pre>
+    <p class="out">你会得到：模型对你的目标和要解决的问题的复述。复述错了就现在纠正，比做完再返工便宜。</p>
+  </li>
+  <li>
+    <p><strong>用 poteto-mode 修 bug。</strong></p>
+    <pre><code>/poteto-mode 修复退款回调在网关重试时会重复退款的问题</code></pre>
+    <p class="out">poteto-mode 匹配到 Bug fix playbook，然后按顺序执行：先复现，再二分排查原因，接着派 <code>poteto-agent</code> 写修复，最后在原场景验证。修复前失败的测试会排在修复之前提交。回复里会贴出修复前后的输出，并列出用到的原则，比如 Fix Root Causes。</p>
+  </li>
+  <li>
+    <p><strong>合并前看影响范围。</strong></p>
+    <pre><code>/blast-radius 这个修复</code></pre>
+    <p class="out">你会得到：改动安全所依赖的那一个关键事实，比如“幂等键在同一个事务里写入”，以及证明它的脚本和运行输出。另外会列出已确认的风险和已排除的风险，每条都带 <code>file:line</code>。</p>
+  </li>
+  <li>
+    <p><strong>把并发问题锁死。</strong>重复回调是并发问题，测试很难覆盖所有顺序。</p>
+    <pre><code>/create-formal-verification-skill 退款回调和网关重试的并发处理，规则是同一笔退款最多执行一次</code></pre>
+    <p class="out">你会得到：一个 TLA+ 模型，以及模型在“去掉幂等检查”后会失败的证明。项目里还会多出一个 verify skill，以后改到这段代码时可以重跑。结果用 <code>statechart</code> 画成状态图。</p>
+  </li>
+  <li>
+    <p><strong>回来看进度。</strong>中途离开，回来后输入：</p>
+    <pre><code>/ketchup</code></pre>
+    <p class="out">你会得到：第一句说明有什么在等你决定，然后是发生了什么，最后逐条列出待决事项，每条带建议、证据和风险。</p>
+  </li>
+</ol>
+
+<h2 id="skills">skill 详解</h2>
+<div class="search">
+  <input id="filter" type="search" placeholder="搜索 skill 名称或用途，例如：测试、并发、PR" aria-label="搜索 skill">
+</div>
+<p class="empty" id="empty">没有匹配的 skill。</p>
+
+<section id="g-hub" class="group-section">
+<h2>总入口</h2>
+<article class="card">
+  <header><h3><code>poteto-mode</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>按一套固定的工作方式完成任务：匹配 playbook，按原则做决定，派子代理，最后自己验证。</dd>
+    <dt>什么时候用</dt><dd>多步任务、要派子代理的任务、要开 PR 的改动。一句话能答的问题不要用，每次运行要读入约 2.5 万字符。</dd>
+    <dt>示例</dt><dd><pre><code>/poteto-mode 修复导出 CSV 时中文乱码的问题</code></pre></dd>
+    <dt>你会得到</dt><dd>开头复述目标和最小改动。中间按 playbook 的步骤执行。回复里写明用了哪些原则、各自改变了哪个决定，并附验证证据。</dd>
+    <dt>要点</dt><dd><ul>
+      <li>22 个 playbook 覆盖修 bug、做功能、重构、性能、原型、开 PR、合并等任务。没有匹配的 playbook 时转给 <code>figure-it-out</code>。</li>
+      <li>可逆的操作直接做。部署、删数据、向共享分支 force-push、给客户发消息之前会暂停。</li>
+      <li>子代理用 <code>poteto-agent</code>，模型按 <code>~/.claude/rules/pstack-models.md</code> 里的角色设置。</li>
+    </ul></dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-design" class="group-section">
+<h2>设计和决策</h2>
+<article class="card">
+  <header><h3><code>architect</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>写代码前追踪受影响的系统，画两种不同的形状（类型、签名、模块边界），然后选一种。</dd>
+    <dt>什么时候用</dt><dd>改动跨越函数边界，直接写代码容易定错结构。</dd>
+    <dt>示例</dt><dd><pre><code>/architect 给通知模块加短信渠道</code></pre></dd>
+    <dt>你会得到</dt><dd>两种设计草图和选择理由。选择标准：每份状态只有一个所有者，每件事只有一种做法，调用方需要知道的最少。大型或有争议的设计会转给 <code>arena</code>。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>arena</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>把同一个任务交给多个模型各做一版，按评分标准逐条打分选出底版，再把落选版本的长处手工移植进来。</dd>
+    <dt>什么时候用</dt><dd>只做一版很可能定错形状的重要产物，比如公共接口、核心数据结构。</dd>
+    <dt>示例</dt><dd><pre><code>/arena 设计插件系统的配置加载接口</code></pre></dd>
+    <dt>你会得到</dt><dd>一个合成后的产物，外加一份说明：选了哪版做底、为什么选它、从其他版本移植了什么、拒绝了什么、交叉评审的结论、验证结果。</dd>
+    <dt>要点</dt><dd>默认三个席位并行，token 开销大。几版结果差异很大时，说明任务描述不清楚，应该重写描述再跑，而不是取平均。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>swarm</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>把工作切片分给多个 worker，或者让多个 worker 竞速做同一件事，最后汇总成一份报告。</dd>
+    <dt>什么时候用</dt><dd>大量相似的检查、覆盖性审查、多个方案同时试。</dd>
+    <dt>示例</dt><dd><pre><code>/swarm 检查 src/api 下 12 个处理器是否都校验了权限，每个 worker 负责 3 个</code></pre></dd>
+    <dt>你会得到</dt><dd>一张结果表，每个 worker 标为 <code>PASS</code>、<code>ISSUES</code> 或 <code>BLOCKED</code>，附问题摘要和缺口。缺口不算通过。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>interrogate</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>让几个对手尽力攻破你的改动或设计。只有能用实际运行证明的问题才保留。</dd>
+    <dt>什么时候用</dt><dd>设计有争议，或者改动风险高，合并前想做一次压力测试。</dd>
+    <dt>示例</dt><dd><pre><code>/interrogate 这个分支的重试逻辑改动</code></pre></dd>
+    <dt>你会得到</dt><dd>对改动意图的复述。每个已验证的问题附命令、输出，以及它怎样违背意图。被丢弃的发现会按对手计数并说明原因。它只报告，不修复。</dd>
+    <dt>要点</dt><dd>不指定范围时，审查当前分支相对基线分支的全部改动，包括未提交的部分。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>figure-it-out</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>没有现成 playbook 时，先为任务设计一套流程，再按这套流程执行。</dd>
+    <dt>什么时候用</dt><dd>大型迁移、跨多个部分的改动、你离开后回来审查的长任务。</dd>
+    <dt>示例</dt><dd><pre><code>/figure-it-out 把 120 个组件从 styled-components 迁到 CSS Modules</code></pre></dd>
+    <dt>你会得到</dt><dd>设计出的流程、选定的严谨程度和理由、决策日志的路径、已按完成标准验证的部分，以及还没完成的部分。</dd>
+    <dt>要点</dt><dd>先写出可验证的完成标准，先搭验证工具，再按风险从高到低逐个做。每个单元都是一次实验：有改进就保留，没有就回退。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>sharpen</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>让任务更深而不是更大，然后重写你的提示词。</dd>
+    <dt>什么时候用</dt><dd>需求写得很浅，你想知道专业人士会怎么做。</dd>
+    <dt>示例</dt><dd><pre><code>/sharpen 给登录页加一个“记住我”</code></pre></dd>
+    <dt>你会得到</dt><dd>先回答四个问题：顶尖专业人士会多做什么，他们从什么原始材料开始，用什么方法和工具，靠什么独立证明结果正确。然后给出重写后的提示词。能用实验决定的选项交给 agent 试，产品偏好留给你决定。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-understand" class="group-section">
+<h2>理解改动</h2>
+<article class="card">
+  <header><h3><code>why</code></h3><span class="badge auto">自动</span><span class="badge local">本仓库维护</span></header>
+  <dl>
+    <dt>作用</dt><dd>从提交记录和 PR 讨论里回答“为什么这样设计”，不从代码猜。</dd>
+    <dt>什么时候用</dt><dd>问设计原因、选型理由、回归原因、事故复盘、某个阈值的来历。</dd>
+    <dt>示例</dt><dd><pre><code>/why session 过期时间为什么是 7 天？</code></pre></dd>
+    <dt>触发方式</dt><dd>上游只能用 <code>/why</code> 手动调用。本仓库去掉了 <code>disable-model-invocation</code>，所以直接问“session 过期时间为什么是 7 天？”也会触发。</dd>
+    <dt>你会得到</dt><dd>引用作者原话的回答。自己的推断会标成推断。记录里没有答案的部分会直接说明。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>blast-radius</code></h3><span class="badge auto">自动</span><span class="badge local">本仓库维护</span></header>
+  <dl>
+    <dt>作用</dt><dd>找出改动可能在别处弄坏什么，并用运行真实代码的方式证明改动安全所依赖的关键事实。</dd>
+    <dt>什么时候用</dt><dd>合并前不放心一个小 diff，或者想知道改一个函数会影响哪里。</dd>
+    <dt>示例</dt><dd><pre><code>/blast-radius 修改 parseDate 的时区处理</code></pre></dd>
+    <dt>触发方式</dt><dd>上游只能用 <code>/blast-radius</code> 手动调用。本仓库去掉了 <code>disable-model-invocation</code>，所以直接问“改 parseDate 的时区处理会弄坏什么？”也会触发。</dd>
+    <dt>你会得到</dt><dd><ul>
+      <li>改动做了什么，包括 diff 没写明的部分。</li>
+      <li>改动安全所依赖的一个事实，并注明证明到了哪一级：只是声称、指出代码行、推演排除、跑脚本证明、在应用里复现。证明不了就标“未证明”。</li>
+      <li>每个风险的触发方式、<code>file:line</code>、可能性和代价。</li>
+      <li>已排除的风险，以及合并前最值得跑的检查。</li>
+    </ul></dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-verify" class="group-section">
+<h2>验证和测试</h2>
+<article class="card">
+  <header><h3><code>tdd</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>修 bug 前先写一个会失败的测试，确认它因为这个 bug 失败，再修复，再确认它通过。</dd>
+    <dt>什么时候用</dt><dd>bug 有简单、便宜的本地测试入口。如果测试需要大量 mock、慢的端到端环境或生产数据，它会改用最接近的可执行检查。</dd>
+    <dt>示例</dt><dd><pre><code>/tdd 金额为 0 时折扣计算返回 NaN</code></pre></dd>
+    <dt>你会得到</dt><dd>修复前失败的测试及其失败输出，修复后通过的运行结果。如果没写测试，会说明原因和替代的检查。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>benchmark-checklist</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>在报告或依据一个性能数字做决定之前，用七个问题核对它。</dd>
+    <dt>什么时候用</dt><dd>PR 里写了前后对比、声称有性能退化、在几个库或配置之间做选择。</dd>
+    <dt>示例</dt><dd><pre><code>/benchmark-checklist 我改了 JSON 序列化，测出来快了 30%</code></pre></dd>
+    <dt>你会得到</dt><dd>先给结论：更快、更慢、没有可测差异，或者无法判断。然后是带单位的数字、运行次数、范围和瓶颈所在。</dd>
+    <dt>七个问题</dt><dd>瓶颈在哪里；两边是否都按生产方式调优；结果是否超过硬件上限；有没有出错；能否重复；对用户等待的整条路径是否有意义；被测的工作是否真的执行了。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>statechart</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>用 TLC 检查一个 TLA+ 状态模型，并把它画成 Mermaid 状态图。违反规则时，报告给出到达违规状态的最短路径。</dd>
+    <dt>什么时候用</dt><dd>产品流程、协议、服务的状态转换需要确认是否正确，或者想把一个 bug 讲成一条状态路径。</dd>
+    <dt>示例</dt><dd><pre><code>/statechart 订单从创建、支付到退款的状态流转，规则：已退款的订单不能再发货</code></pre></dd>
+    <dt>你会得到</dt><dd>一张用你的业务用语标注的状态图，以及每条被违反规则的最短步骤序列。</dd>
+    <dt>本机前提</dt><dd>需要 <code>~/.local/share/tlaplus/tla2tools.jar</code>（TLC v1.7.4）和 Java 21。缺少 jar 时它会停下并提示你下载。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>create-formal-verification-skill</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>找出出错代价最高、测试最难覆盖的代码，用形式化工具证明它的一条性质，并在项目里生成一个可以重跑的 verify skill。</dd>
+    <dt>什么时候用</dt><dd>并发、重试、状态机、解析器这类问题，测试只能覆盖想到的情况，需要检查所有情况。</dd>
+    <dt>示例</dt><dd><pre><code>/create-formal-verification-skill 支付回调可能被重复处理</code></pre></dd>
+    <dt>你会得到</dt><dd>验证了什么、选了哪个工具和原因、验证范围的上限、发现的问题、运行命令、没覆盖的部分。项目里会多出一个 verify skill。</dd>
+    <dt>要点</dt><dd><ul>
+      <li>事件顺序类问题默认用 TLA+；代码对所有输入的正确性用直接运行在代码上的验证器。</li>
+      <li>每条性质都要在故意改坏的代码上失败一次，证明检查本身有效。</li>
+      <li>发现当前代码违反性质时如实报告，不削弱模型，也不擅自改产品代码。</li>
+    </ul></dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>maintain-formal-verification-skill</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>代码改了而验证没跟上时，把模型重新对齐当前代码，并判断每个失败是模型过时还是代码有 bug。</dd>
+    <dt>什么时候用</dt><dd>合并或重构碰到了被验证的代码，但当时没有重跑验证。</dd>
+    <dt>示例</dt><dd><pre><code>/maintain-formal-verification-skill</code></pre></dd>
+    <dt>你会得到</dt><dd>每个检查一个结论：一致（in sync）、已更新（updated）、发现 bug（bug）、受阻（blocked）。发现 bug 时会指出引入它的提交，并用代码里的用语写出反例步骤。</dd>
+    <dt>要点</dt><dd>代码变了而模型没变时，检查可能照样通过，但它描述的已经是不存在的代码。这个 skill 就是为了发现这种情况。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-clean" class="group-section">
+<h2>代码清理和仓库治理</h2>
+<article class="card">
+  <header><h3><code>no-comments</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>派 <code>comment-sicko</code> 子代理审查注释：删除复述代码的注释，修掉注释所掩盖的变通写法，并把注释里的约束改成代码检查。</dd>
+    <dt>什么时候用</dt><dd>提交审查前清理一遍 diff。</dd>
+    <dt>示例</dt><dd><pre><code>/no-comments</code></pre></dd>
+    <dt>你会得到</dt><dd>删除数量、恢复的注释、做过的修复，以及可以改写成类型、测试或 lint 的约束。约束编码前会先等你批准。</dd>
+    <dt>要点</dt><dd>不指定范围时，审查当前分支相对 <code>main</code> 的改动，包括未提交的部分。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>correct</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>找出 agent 在这个仓库里反复犯的错误，并把每一类错误改成不可能再犯。</dd>
+    <dt>什么时候用</dt><dd>你发现自己总在纠正同一个错误。</dd>
+    <dt>示例</dt><dd><pre><code>/correct agent 总是在组件里直接调用 fetch，而不是用 apiClient</code></pre></dd>
+    <dt>你会得到</dt><dd>每类错误的证据、选择的修复层级，以及为什么更高的层级行不通。每类修复单独一个提交，并证明新检查会在一个真实的历史错误上失败。</dd>
+    <dt>层级顺序</dt><dd>架构优先，其次是类型，然后是报错里写明修法的 lint，再是测试，文档放最后。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>typescript-best-practices</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>一张 TypeScript 规则表：用可辨识联合表示变体，给基础类型加品牌，外部数据用 <code>unknown</code>，不用 <code>as</code>，用 <code>never</code> 做穷尽检查，用 <code>satisfies</code> 代替 <code>as</code>。</dd>
+    <dt>什么时候用</dt><dd>写或审查 <code>.ts</code>、<code>.tsx</code> 文件。</dd>
+    <dt>示例</dt><dd><pre><code>/typescript-best-practices 审查 src/api/types.ts</code></pre></dd>
+    <dt>你会得到</dt><dd>按规则逐条指出的问题和修改建议。它会先应用 Type System Discipline 原则。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-write" class="group-section">
+<h2>写作</h2>
+<article class="card">
+  <header><h3><code>unslop</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>按三十多条规则去掉文字里的 AI 腔，同时保留原意。</dd>
+    <dt>什么时候用</dt><dd>任何要给人看的文字。poteto-mode 会对每条回复自动应用它。</dd>
+    <dt>示例</dt><dd><pre><code>/unslop
+（粘贴要改的文字）</code></pre></dd>
+    <dt>你会得到</dt><dd>改写后的文字。典型改动：去掉破折号连接，去掉“至关重要”“赋能”这类词，被动改主动，删掉客套的开头和结尾，模糊的说法换成数字。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>technical-writing</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>一套分层的技术写作规范：先按 Diátaxis 选文档类型，再按 Google 开发者风格写句子，按 STE 写操作步骤，按 Global English 消除歧义。</dd>
+    <dt>什么时候用</dt><dd>写或审查文档、RFC、README、PR 描述、提交信息。</dd>
+    <dt>示例</dt><dd><pre><code>/technical-writing 写 docs/deploy.md 的部署指南</code></pre></dd>
+    <dt>你会得到</dt><dd>一篇只属于一种类型的文档：教程、操作指南、参考或说明。操作步骤一句一个动作，条件写在动作前面。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>bro</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>用大白话重说上一条回复，去掉术语，更短。</dd>
+    <dt>什么时候用</dt><dd>上一条回复太绕、太专业。</dd>
+    <dt>示例</dt><dd><pre><code>/bro</code></pre></dd>
+    <dt>你会得到</dt><dd>同样的内容，像一个人在对另一个人说话。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>in-your-own-words</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>让模型复述它理解的你的目标，以及你要解决的问题。</dd>
+    <dt>什么时候用</dt><dd>开始一个大任务之前，确认双方理解一致。</dd>
+    <dt>示例</dt><dd><pre><code>/in-your-own-words</code></pre></dd>
+    <dt>你会得到</dt><dd>一段复述。理解有偏差时，你可以在动手前纠正。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-progress" class="group-section">
+<h2>会话和进度</h2>
+<article class="card">
+  <header><h3><code>ketchup</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>告诉你自你上一条消息以来发生了什么，并列出所有等你决定的事项。</dd>
+    <dt>什么时候用</dt><dd>你离开一阵，回来后想快速了解进度。</dd>
+    <dt>示例</dt><dd><pre><code>/ketchup</code></pre></dd>
+    <dt>你会得到</dt><dd>第一句说明有什么在等你。然后是发生了什么，截图和图表优先。最后是待决事项，每项带建议、证据和风险，只看这条回复就能做决定。</dd>
+    <dt>要点</dt><dd>它只读，不改代码，不启动任务，不发任何东西。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>show-me-your-work</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>为长任务或无人值守的任务维护一份 TSV 决策日志，每行一个决策。</dd>
+    <dt>什么时候用</dt><dd>任务要跑很久，你回来时需要靠日志判断能不能相信结果。</dd>
+    <dt>示例</dt><dd><pre><code>/show-me-your-work 迁移期间记录每个决策</code></pre></dd>
+    <dt>你会得到</dt><dd>一份 <code>decisions.tsv</code>，列为时间、阶段、决策、原因、证据、结果。证据只放指针，比如提交号或 <code>file:line</code>。结束时会对照会话记录审查日志，回复末尾有一段 Attention 列出要你注意的地方。</dd>
+    <dt>要点</dt><dd>日志只追加，写错了就加一行更正。默认不提交到 git。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-principles" class="group-section">
+<h2>24 条原则</h2>
+<p>原则通常由 <code>poteto-mode</code> 在需要时读取。你也可以手动调用，比如 <code>/principle-fix-root-causes</code>，让模型按这条原则检查当前的做法。每条原则的正文只有 10 到 20 行。</p>
+<table id="principles">
+  <tr><th>原则</th><th>什么时候用</th></tr>
+  <tr><td><code>principle-laziness-protocol</code></td><td>重构、评估 diff 大小，或者想加抽象层时。倾向删除，做能解决问题的最小改动。</td></tr>
+  <tr><td><code>principle-foundational-thinking</code></td><td>写逻辑之前。先定核心类型和数据结构，后面的代码自然清楚。</td></tr>
+  <tr><td><code>principle-redesign-from-first-principles</code></td><td>往现有设计里加新需求时。按“这个需求一开始就存在”重新设计。</td></tr>
+  <tr><td><code>principle-attack-the-premise</code></td><td>基于同一个前提的两个修复都失败了。先写下前提并直接验证它。</td></tr>
+  <tr><td><code>principle-subtract-before-you-add</code></td><td>安排新增、重构或重写的顺序时。先删掉死代码和多余校验，再在更简单的基础上构建。</td></tr>
+  <tr><td><code>principle-minimize-reader-load</code></td><td>代码难以追踪时。数一数从问题到答案隔了几层，合并只有一个调用方的包装函数。</td></tr>
+  <tr><td><code>principle-outcome-oriented-execution</code></td><td>分阶段的重写或迁移。直接收敛到目标架构，不为中间状态写临时兼容代码。</td></tr>
+  <tr><td><code>principle-experience-first</code></td><td>产品、体验或功能范围的取舍。用户体验优先于实现方便，少而精。</td></tr>
+  <tr><td><code>principle-exhaust-the-design-space</code></td><td>没有先例的交互或架构决定。先做两三个原型并排比较。</td></tr>
+  <tr><td><code>principle-build-the-lever</code></td><td>任何不简单的工作。写脚本、codemod 或生成器来完成或证明它，不手工做。</td></tr>
+  <tr><td><code>principle-model-the-domain</code></td><td>写有状态的逻辑，或者代码分支很多。用状态机、类型模型、查找表代替散落的条件判断。</td></tr>
+  <tr><td><code>principle-boundary-discipline</code></td><td>处理校验、错误或框架适配时。只在系统边界做校验，内部信任类型，业务逻辑写成纯函数。</td></tr>
+  <tr><td><code>principle-type-system-discipline</code></td><td>设计类型或函数签名时。让非法状态无法表示，在边界解析外部数据。</td></tr>
+  <tr><td><code>principle-make-operations-idempotent</code></td><td>设计会遇到崩溃、重启和重试的命令或循环。无论之前跑到哪一步，结果都一样。</td></tr>
+  <tr><td><code>principle-migrate-callers-then-delete-legacy-apis</code></td><td>新内部 API 上线而旧调用方还在。在同一轮里迁移调用方并删掉旧 API。</td></tr>
+  <tr><td><code>principle-separate-before-serializing-shared-state</code></td><td>多个执行者可能写同一个文件、分支或键。先消除共享，确实需要时才加锁排队。</td></tr>
+  <tr><td><code>principle-prove-it-works</code></td><td>宣布完成之前。检查真实产物：运行功能、读实际的值、看 diff。“能编译”不算。</td></tr>
+  <tr><td><code>principle-fix-root-causes</code></td><td>调试时。追到系统第一次出错的地方修。只有当被处理的状态本身合理时，加防御代码才算修复。</td></tr>
+  <tr><td><code>principle-sequence-verifiable-units</code></td><td>多步工作和提交顺序。拆成每步都能验证的小单元，验证一个再做下一个。</td></tr>
+  <tr><td><code>principle-test-behavior-not-implementation</code></td><td>写、改或保留测试时。断言用户能观察到的行为，内部实现变了测试不该失败。</td></tr>
+  <tr><td><code>principle-explain-the-number</code></td><td>测量之前，以及相信或报告一个数字之前。找出限制它的因素，排除测错了对象的可能。</td></tr>
+  <tr><td><code>principle-guard-the-context-window</code></td><td>上下文快满时。把大量输出交给子代理处理，主线只保留摘要。</td></tr>
+  <tr><td><code>principle-never-block-on-the-human</code></td><td>想问“要不要做 X”而 X 可以撤销时。先做，再展示结果，让人来纠正。</td></tr>
+  <tr><td><code>principle-encode-lessons-in-structure</code></td><td>同一条指示写了第二遍时。把它改成 lint、元数据标记、运行时检查或脚本。</td></tr>
+</table>
+</section>
+
+<h2 id="cost">省上下文的用法</h2>
+<ul>
+  <li>小任务直接调用单个 skill，比如 <code>/tdd</code>、<code>/sharpen</code>、<code>/why</code>、<code>/blast-radius</code>。每次只读入几百到几千字符。</li>
+  <li>只在多步任务、要派子代理或要开 PR 时用 <code>/poteto-mode</code>。它每次运行约读入 2.5 万字符。</li>
+  <li><code>arena</code>、<code>swarm</code>、<code>interrogate</code> 会同时启动多个子代理。子代理的内容不占主会话的上下文，但 token 总开销高。</li>
+</ul>
+<footer class="credit">
+  <p>pstack 的原作者是 Lauren Tan，源码在 <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">cursor/plugins</a>，使用 MIT 许可。本页是 <a href="https://x.com/daveylan2" target="_blank" rel="noopener">Mike</a> 写的中文使用教程，内容基于 Mike 维护的精选版。</p>
+</footer>
+</main>
+</div>
+
+<script>
+const filterInput = document.getElementById("filter");
+const emptyMessage = document.getElementById("empty");
+const cards = [...document.querySelectorAll(".card")];
+const principleRows = [...document.querySelectorAll("#principles tr")].slice(1);
+const groupSections = [...document.querySelectorAll(".group-section")];
+
+function applyFilter() {
+  const query = filterInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  for (const item of [...cards, ...principleRows]) {
+    const isMatch = !query || item.textContent.toLowerCase().includes(query);
+    item.style.display = isMatch ? "" : "none";
+    if (isMatch) visibleCount++;
+  }
+  for (const section of groupSections) {
+    const hasVisibleItem = [...section.querySelectorAll(".card, #principles tr:not(:first-child)")]
+      .some((item) => item.style.display !== "none");
+    section.style.display = hasVisibleItem ? "" : "none";
+  }
+  emptyMessage.style.display = visibleCount ? "none" : "block";
+}
+
+filterInput.addEventListener("input", applyFilter);
+
+const tocLinks = [...document.querySelectorAll('nav.toc a[href^="#"]')];
+const tocTargets = tocLinks.map((link) => document.querySelector(link.getAttribute("href")));
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const index = tocTargets.indexOf(entry.target);
+    tocLinks.forEach((link, linkIndex) => link.classList.toggle("active", linkIndex === index));
+  }
+}, { rootMargin: "0px 0px -70% 0px" });
+tocTargets.forEach((target) => target && sectionObserver.observe(target));
+</script>
+</body>
+</html>
