@@ -4,19 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pstack skill 使用教程</title>
-<meta name="description" content="pstack 47 个 Claude Code skill 的中文使用教程：每个 skill 做什么、什么时候用、怎么输入、会得到什么。">
+<meta name="description" content="pstack 60 个 Claude Code skill 的中文使用教程：每个 skill 做什么、什么时候用、怎么输入、会得到什么。">
 <meta property="og:title" content="pstack skill 使用教程">
-<meta property="og:description" content="pstack 47 个 Claude Code skill 的中文使用教程，附一个完整的修 bug 示例。">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@daveylan2">
+<meta property="og:description" content="pstack 60 个 Claude Code skill 的中文使用教程，附一个完整的修 bug 示例。">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@daveylan2">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://openfabrica.github.io/pstack-guide/">
-<meta property="og:image" content="https://openfabrica.github.io/pstack-guide/cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://openfabrica.github.io/pstack-guide/cover.png">
-<meta name="twitter:image:alt" content="pstack skill 使用教程">
 <style>
 :root {
   --bg: #fbfaf7;
@@ -212,7 +204,7 @@ table:not(#principles) td code { white-space: nowrap; }
   <div class="group">skill 详解</div>
   <a href="#g-hub">总入口</a>
   <a href="#g-design">设计和决策</a>
-  <a href="#g-understand">理解改动</a>
+  <a href="#g-understand">理解代码和改动</a>
   <a href="#g-verify">验证和测试</a>
   <a href="#g-clean">代码清理和仓库治理</a>
   <a href="#g-write">写作</a>
@@ -253,23 +245,25 @@ table:not(#principles) td code { white-space: nowrap; }
 </section>
 
 <h1>pstack skill 使用教程</h1>
-<p class="lead">本页介绍 Mike 维护的 pstack 精选版里的 47 个 skill：每个 skill 做什么、什么时候用、怎么输入，以及你会得到什么。最后用一个修 bug 的例子把它们串起来。</p>
+<p class="lead">本页介绍 Mike 维护的 pstack 适配版里的 60 个 skill：每个 skill 做什么、什么时候用、怎么输入，以及你会得到什么。最后用一个修 bug 的例子把它们串起来。</p>
 
 <h2 id="start">开始之前</h2>
 <p>pstack 的 skill 有三种调用方式。frontmatter 里的 <code>disable-model-invocation</code> 决定一个 skill 属于哪一种。</p>
 <table>
   <tr><th>方式</th><th>怎么调用</th><th>包含</th></tr>
   <tr><td><span class="badge auto">自动</span></td><td>输入 <code>/名字</code> 调用，或者直接用自然语言提问，模型看到匹配的问题会自己调用。上游 pstack 里这两个也只能手动调用，自动触发是本仓库独立维护的改动。</td><td><code>blast-radius</code>、<code>why</code></td></tr>
-  <tr><td><span class="badge manual">手动</span></td><td>输入 <code>/名字</code>，后面接任务描述。</td><td>其余 21 个工作流 skill</td></tr>
+  <tr><td><span class="badge manual">手动</span></td><td>输入 <code>/名字</code>，后面接任务描述。</td><td>其余 34 个工作流 skill</td></tr>
   <tr><td><span class="badge leaf">原则</span></td><td>通常由 <code>poteto-mode</code> 按需读取。也可以手动输入 <code>/principle-名字</code>，让模型按这条原则审查当前工作。</td><td>24 个 <code>principle-*</code></td></tr>
 </table>
-<p>本页说的“本仓库”指 Mike 维护的这份精选版。它基于上游 pstack，针对 Claude Code 做了适配。自动 skill 的描述常驻每个会话的上下文，所以只保留了两个。手动 skill 只在你调用时才读入正文。</p>
+<p>本页说的“本仓库”指 Mike 维护的这份适配版。它基于上游 pstack，针对 Claude Code 做了适配。自动 skill 的描述常驻每个会话的上下文，所以只保留了两个。手动 skill 只在你调用时才读入正文。</p>
 <div class="note">pstack 原本是给 Cursor 写的。多数 skill 开头会要求先读 <code>~/.claude/docs/harness/claude-code.md</code>，这份适配说明把 Cursor 的工具名对应到 Claude Code。遇到 Cursor 专有的功能时，skill 会输出一行 <code>Skipped in Claude Code</code>，然后继续。</div>
 
 <h2 id="pick">按目的选 skill</h2>
 <table>
   <tr><th>我想……</th><th>用</th></tr>
   <tr><td>把一个多步任务从头做到开 PR</td><td><code>/poteto-mode</code></td></tr>
+  <tr><td>不知道该用哪个 skill</td><td><code>/poteto-help</code></td></tr>
+  <tr><td>知道代码怎么运行</td><td><code>/how</code>、<code>/teach</code></td></tr>
   <tr><td>知道代码为什么是现在这样</td><td><code>/why</code></td></tr>
   <tr><td>知道改动会弄坏什么</td><td><code>/blast-radius</code></td></tr>
   <tr><td>修 bug 时先写失败的测试</td><td><code>/tdd</code></td></tr>
@@ -285,6 +279,7 @@ table:not(#principles) td code { white-space: nowrap; }
   <tr><td>让 agent 不再重复同一个错误</td><td><code>/correct</code></td></tr>
   <tr><td>去掉文字里的 AI 腔</td><td><code>/unslop</code></td></tr>
   <tr><td>写文档、PR 描述或提交信息</td><td><code>/technical-writing</code></td></tr>
+  <tr><td>想起前几天做到哪里</td><td><code>/recall</code></td></tr>
   <tr><td>离开一阵后了解进度</td><td><code>/ketchup</code></td></tr>
   <tr><td>给长任务留一份可审计的决策记录</td><td><code>/show-me-your-work</code></td></tr>
 </table>
@@ -345,6 +340,25 @@ table:not(#principles) td code { white-space: nowrap; }
       <li>可逆的操作直接做。部署、删数据、向共享分支 force-push、给客户发消息之前会暂停。</li>
       <li>子代理用 <code>poteto-agent</code>，模型按 <code>~/.claude/rules/pstack-models.md</code> 里的角色设置。</li>
     </ul></dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>poteto-help</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>回答 pstack 怎么用，并给你一条可以直接发送的提示词。</dd>
+    <dt>什么时候用</dt><dd>不知道该选哪个 skill、playbook 或原则。</dd>
+    <dt>示例</dt><dd><pre><code>/poteto-help 哪个 skill 适合审查 PR？</code></pre></dd>
+    <dt>你会得到</dt><dd>推荐的 skill、一条示例提示词，以及答案所在的文件。它只回答问题，不开始干活。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>setup-pstack</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>设置每个角色用哪个模型，以及用多高的推理强度。</dd>
+    <dt>什么时候用</dt><dd>第一次使用 pstack，或者想降低 token 开销。</dd>
+    <dt>示例</dt><dd><pre><code>/setup-pstack</code></pre></dd>
+    <dt>你会得到</dt><dd>一份模型规则文件 <code>~/.claude/rules/pstack-models.md</code>。它先让你选预算，再让你确认每个角色的模型。</dd>
+    <dt>要点</dt><dd>它会覆盖整个规则文件。新设置在新会话里生效。</dd>
   </dl>
 </article>
 </section>
@@ -408,10 +422,19 @@ table:not(#principles) td code { white-space: nowrap; }
     <dt>你会得到</dt><dd>先回答四个问题：顶尖专业人士会多做什么，他们从什么原始材料开始，用什么方法和工具，靠什么独立证明结果正确。然后给出重写后的提示词。能用实验决定的选项交给 agent 试，产品偏好留给你决定。</dd>
   </dl>
 </article>
+<article class="card">
+  <header><h3><code>reframe</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>教你这个领域的专业术语，再用这些术语重写你的需求描述。</dd>
+    <dt>什么时候用</dt><dd>你知道想做什么，但不知道专业上怎么称呼它。</dd>
+    <dt>示例</dt><dd><pre><code>/reframe 我想让多个 agent 同时改代码，又不互相覆盖</code></pre></dd>
+    <dt>你会得到</dt><dd>8 到 12 个按重要性排序的术语，每个带出处链接。另外有 2 到 3 个相邻领域的类比、你没提到但应该关心的事，以及重写后的描述。</dd>
+  </dl>
+</article>
 </section>
 
 <section id="g-understand" class="group-section">
-<h2>理解改动</h2>
+<h2>理解代码和改动</h2>
 <article class="card">
   <header><h3><code>why</code></h3><span class="badge auto">自动</span><span class="badge local">本仓库维护</span></header>
   <dl>
@@ -435,6 +458,24 @@ table:not(#principles) td code { white-space: nowrap; }
       <li>每个风险的触发方式、<code>file:line</code>、可能性和代价。</li>
       <li>已排除的风险，以及合并前最值得跑的检查。</li>
     </ul></dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>how</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>讲清一个子系统怎么运行，以及新代码该放在哪里。</dd>
+    <dt>什么时候用</dt><dd>改代码前想先理解它，或者不确定代码该归哪个模块。</dd>
+    <dt>示例</dt><dd><pre><code>/how 登录态是怎么在前后端之间传递的？</code></pre></dd>
+    <dt>你会得到</dt><dd>一份写给资深工程师的架构说明。它派一个只读子代理去读代码。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>teach</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>结合 <code>how</code> 和 <code>why</code>，把一块工作讲到你真正理解。</dd>
+    <dt>什么时候用</dt><dd>刚接手一个模块，或者要审查一个看不懂的改动。</dd>
+    <dt>示例</dt><dd><pre><code>/teach 这个仓库的缓存失效机制</code></pre></dd>
+    <dt>你会得到</dt><dd>从定义开始的讲解，依次说明它是什么、怎么运行、为什么这样设计。复杂的流程用一组逐步增加内容的图来讲。</dd>
   </dl>
 </article>
 </section>
@@ -463,7 +504,7 @@ table:not(#principles) td code { white-space: nowrap; }
 <article class="card">
   <header><h3><code>statechart</code></h3><span class="badge manual">手动</span></header>
   <dl>
-    <dt>作用</dt><dd>用 TLC 检查一个 TLA+ 状态模型，并把它画成 Mermaid 状态图。违反规则时，报告给出到达违规状态的最短路径。</dd>
+    <dt>作用</dt><dd>用 TLC 检查一个 TLA+ 状态模型，并把它画成 Mermaid 状态图。违反规则时，报告给出到达违规状态的最短路径。它也能把 Lean 4 证明画成图，并标出没有证明的部分。</dd>
     <dt>什么时候用</dt><dd>产品流程、协议、服务的状态转换需要确认是否正确，或者想把一个 bug 讲成一条状态路径。</dd>
     <dt>示例</dt><dd><pre><code>/statechart 订单从创建、支付到退款的状态流转，规则：已退款的订单不能再发货</code></pre></dd>
     <dt>你会得到</dt><dd>一张用你的业务用语标注的状态图，以及每条被违反规则的最短步骤序列。</dd>
@@ -492,6 +533,25 @@ table:not(#principles) td code { white-space: nowrap; }
     <dt>示例</dt><dd><pre><code>/maintain-formal-verification-skill</code></pre></dd>
     <dt>你会得到</dt><dd>每个检查一个结论：一致（in sync）、已更新（updated）、发现 bug（bug）、受阻（blocked）。发现 bug 时会指出引入它的提交，并用代码里的用语写出反例步骤。</dd>
     <dt>要点</dt><dd>代码变了而模型没变时，检查可能照样通过，但它描述的已经是不存在的代码。这个 skill 就是为了发现这种情况。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>create-verification-skill</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>为项目生成一个 verify skill，让 agent 像用户一样操作应用并留下证据。</dd>
+    <dt>什么时候用</dt><dd>项目没有脚本化的方式来证明界面、命令行或服务的行为。</dd>
+    <dt>示例</dt><dd><pre><code>/create-verification-skill</code></pre></dd>
+    <dt>你会得到</dt><dd>一个项目内的 <code>verify-应用名</code> skill，写明怎么启动、检查、操作、取证和清理。另外有一份功能清单。交付前它会完整跑一遍。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>maintain-verification-skill</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>检查 verify skill 和功能清单是否还符合当前的应用。</dd>
+    <dt>什么时候用</dt><dd>应用改了一段时间，verify skill 没有跟着更新。</dd>
+    <dt>示例</dt><dd><pre><code>/maintain-verification-skill</code></pre></dd>
+    <dt>你会得到</dt><dd>一个结论：无需修改（clean）、已修正（changed）或受阻（blocked）。有修正时最多开一个 PR。</dd>
+    <dt>要点</dt><dd>它只改 verify skill 自己的目录，不改产品代码。</dd>
   </dl>
 </article>
 </section>
@@ -525,6 +585,16 @@ table:not(#principles) td code { white-space: nowrap; }
     <dt>什么时候用</dt><dd>写或审查 <code>.ts</code>、<code>.tsx</code> 文件。</dd>
     <dt>示例</dt><dd><pre><code>/typescript-best-practices 审查 src/api/types.ts</code></pre></dd>
     <dt>你会得到</dt><dd>按规则逐条指出的问题和修改建议。它会先应用 Type System Discipline 原则。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>no-prose</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>审查写给 agent 的文档，把能强制执行的规则改成代码、类型、lint 或测试，再删掉没有作用的文字。</dd>
+    <dt>什么时候用</dt><dd><code>CLAUDE.md</code>、规则和 skill 越写越长，不确定哪些真的有用。</dd>
+    <dt>示例</dt><dd><pre><code>/no-prose 审查 CLAUDE.md 和 docs/</code></pre></dd>
+    <dt>你会得到</dt><dd>每条规则的分类、新增的检查和删掉的文字。剩下的文字用盲测对比来决定去留。</dd>
+    <dt>要点</dt><dd>盲测要运行多组 agent，token 开销高。</dd>
   </dl>
 </article>
 </section>
@@ -592,6 +662,52 @@ table:not(#principles) td code { white-space: nowrap; }
     <dt>要点</dt><dd>日志只追加，写错了就加一行更正。默认不提交到 git。</dd>
   </dl>
 </article>
+<article class="card">
+  <header><h3><code>ketchup-video</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>和 <code>ketchup</code> 一样汇报进度，但把发生的事做成一段带字幕的短视频。</dd>
+    <dt>什么时候用</dt><dd>改动适合用画面来讲。</dd>
+    <dt>示例</dt><dd><pre><code>/ketchup-video</code></pre></dd>
+    <dt>你会得到</dt><dd>一段最多 10 页的无声视频，下面用文字列出等你决定的事项。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>recall</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>从聊天记录、git 和 PR 里还原你最近的工作状态。</dd>
+    <dt>什么时候用</dt><dd>隔了几天要继续做一件事，忘了做到哪里。</dd>
+    <dt>示例</dt><dd><pre><code>/recall 我最近在支付模块上的工作</code></pre></dd>
+    <dt>你会得到</dt><dd>最多 5 条的概况、每条工作线的状态、反复出现的问题，以及下一步。默认只看最近 7 天和当前项目。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>reflect</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>从本次会话里提取长期有用的经验，写进已有的 skill。</dd>
+    <dt>什么时候用</dt><dd>一个任务做完了，过程中你纠正过 agent。</dd>
+    <dt>示例</dt><dd><pre><code>/reflect</code></pre></dd>
+    <dt>你会得到</dt><dd>采纳、拒绝和待办三组建议。你批准后它才修改 skill。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>automate-me</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>把你的工作习惯写成一个个人的 <code>-mode</code> skill。</dd>
+    <dt>什么时候用</dt><dd>你想让 agent 一直按你的方式做事。</dd>
+    <dt>示例</dt><dd><pre><code>/automate-me</code></pre></dd>
+    <dt>你会得到</dt><dd>一个属于你的 <code>-mode</code> skill。它会从你的历史会话里找依据，再向你确认。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>make-bot-ui</code></h3><span class="badge manual">手动</span></header>
+  <dl>
+    <dt>作用</dt><dd>做一个网页，点击按钮就通过 webhook 唤醒 Grok Bot。</dd>
+    <dt>什么时候用</dt><dd>你在用 Grok Bot，并且想要一个自定义的操作页面。</dd>
+    <dt>示例</dt><dd><pre><code>/make-bot-ui 做一个触发日报的按钮页面</code></pre></dd>
+    <dt>你会得到</dt><dd>一个网页和一个保管密钥的本地服务。</dd>
+    <dt>要点</dt><dd>它依赖 Cursor 的 webhook routine。在 Claude Code 里，这一步会被跳过。</dd>
+  </dl>
+</article>
 </section>
 
 <section id="g-principles" class="group-section">
@@ -633,7 +749,7 @@ table:not(#principles) td code { white-space: nowrap; }
   <li><code>arena</code>、<code>swarm</code>、<code>interrogate</code> 会同时启动多个子代理。子代理的内容不占主会话的上下文，但 token 总开销高。</li>
 </ul>
 <footer class="credit">
-  <p>pstack 的原作者是 Lauren Tan，源码在 <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">cursor/plugins</a>，使用 MIT 许可。本页是 <a href="https://x.com/daveylan2" target="_blank" rel="noopener">Mike</a> 写的中文使用教程，内容基于 Mike 维护的精选版。</p>
+  <p>pstack 的原作者是 Lauren Tan，源码在 <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">cursor/plugins</a>，使用 MIT 许可。本页是 <a href="https://x.com/daveylan2" target="_blank" rel="noopener">Mike</a> 写的中文使用教程，内容基于 Mike 维护的适配版。</p>
 </footer>
 </main>
 </div>

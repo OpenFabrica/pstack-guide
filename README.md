@@ -1,6 +1,6 @@
 # pstack skill 使用教程
 
-pstack 47 个 Claude Code skill 的中文使用教程。
+pstack 60 个 Claude Code skill 的中文使用教程。
 
 在线阅读：https://openfabrica.github.io/pstack-guide/
 
