@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 提示词常用缩写手册</title>
+<meta name="description" content="49 个和 AI 对话时常用的英文缩写和指令：每个是什么意思、什么时候用、怎么写提示词、会得到什么。">
+<meta property="og:title" content="AI 提示词常用缩写手册">
+<meta property="og:description" content="49 个和 AI 对话时常用的英文缩写和指令：每个是什么意思、什么时候用、怎么写提示词、会得到什么。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@daveylan2">
+<meta name="twitter:creator" content="@daveylan2">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://openfabrica.github.io/pstack-guide/prompt-terms/">
+<meta property="og:image" content="https://openfabrica.github.io/pstack-guide/prompt-terms/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://openfabrica.github.io/pstack-guide/prompt-terms/cover.png">
+<meta name="twitter:image:alt" content="AI 提示词常用缩写手册">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --line: #e6e1d8;
+  --accent: #b4532a;
+  --code-bg: #f3f0ea;
+  --auto: #2f7d4f;
+  --auto-bg: #e3f2e8;
+  --manual: #3d5a9e;
+  --manual-bg: #e6ecf8;
+  --leaf: #7a5a12;
+  --leaf-bg: #f6edd5;
+  --warn-bg: #fdf1e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a18;
+    --panel: #242320;
+    --text: #ebe7e0;
+    --muted: #a39d93;
+    --line: #3a3833;
+    --accent: #e08a5f;
+    --code-bg: #2e2c28;
+    --auto: #7fd19e;
+    --auto-bg: #1f3a29;
+    --manual: #9db5ec;
+    --manual-bg: #26304a;
+    --leaf: #e3c27a;
+    --leaf-bg: #3b3220;
+    --warn-bg: #3a2a1f;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  font-size: 14px;
+}
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0 3px 10px; border-left: 2px solid transparent; }
+nav.toc a:hover { color: var(--text); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+nav.toc .group { margin: 14px 0 4px; font-weight: 600; color: var(--text); }
+main { min-width: 0; }
+h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; margin: 0; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+.author {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 22px 24px 18px;
+  margin-bottom: 36px;
+}
+.author a { color: inherit; }
+.author-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700;
+}
+.author-id { flex: 1; min-width: 200px; }
+.author-name { font-size: 22px; font-weight: 700; line-height: 1.3; }
+.author-org { color: var(--muted); font-size: 14px; }
+.author-org a { color: var(--accent); text-decoration: none; }
+.follow {
+  background: #000; color: #fff !important;
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 10px 18px; border-radius: 999px; white-space: nowrap;
+}
+.follow:hover { background: #333; }
+@media (prefers-color-scheme: dark) {
+  .follow { background: #fff; color: #000 !important; }
+  .follow:hover { background: #ddd; }
+}
+.featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 14px; }
+.project {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.project:hover { border-color: var(--accent); transform: translateY(-2px); }
+.project-name { font-size: 18px; font-weight: 700; }
+.project p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 6px 0 8px; flex: 1; }
+.lang { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--code-bg); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.site { font-size: 13px; color: var(--accent); }
+.more-projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; font-size: 14px; color: var(--muted); }
+.more-projects a { color: var(--text); font-weight: 600; margin-right: 8px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.more-projects a:hover { border-color: var(--accent); }
+nav.toc .toc-follow { color: var(--accent); font-weight: 600; margin-bottom: 10px; border-left-color: var(--accent); }
+@media (max-width: 860px) {
+  .featured, .more-projects { grid-template-columns: 1fr; }
+}
+code { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 12px; }
+pre code { background: none; padding: 0; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+table:not(#principles) td code { white-space: nowrap; }
+#principles td code { word-break: break-all; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.auto { color: var(--auto); background: var(--auto-bg); }
+.badge.manual { color: var(--manual); background: var(--manual-bg); }
+.badge.leaf { color: var(--leaf); background: var(--leaf-bg); }
+.badge.local { color: var(--accent); background: var(--warn-bg); }
+.note { background: var(--warn-bg); border-radius: 8px; padding: 12px 16px; margin: 12px 0 16px; }
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 12px 0;
+}
+.search input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.card header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.card h3 code { font-size: 17px; background: none; padding: 0; }
+.card dl { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 14px; }
+.card dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.card dd { margin: 0; }
+.card dd pre { margin: 0; }
+.card ul { margin: 0; padding-left: 20px; }
+.credit { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.credit a { color: var(--accent); }
+.empty { display: none; color: var(--muted); padding: 24px 0; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 22px; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px;
+}
+.out { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { display: none; }
+  .card dl { grid-template-columns: 1fr; }
+  .card dt { padding-top: 8px; }
+}
+
+:root { --paper: #8a4fb8; --paper-bg: #f1e8f8; --frame: #2f7d4f; --frame-bg: #e3f2e8; --format: #3d5a9e; --format-bg: #e6ecf8; --slang: #6b665e; --slang-bg: #efece6; --base: #b4532a; --base-bg: #fdf1e7; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #d0a6f0; --paper-bg: #36283f; --frame: #7fd19e; --frame-bg: #1f3a29; --format: #9db5ec; --format-bg: #26304a; --slang: #c9c2b6; --slang-bg: #34322d; --base: #e08a5f; --base-bg: #3a2a1f; }
+}
+.badge.paper { color: var(--paper); background: var(--paper-bg); }
+.badge.frame { color: var(--frame); background: var(--frame-bg); }
+.badge.format { color: var(--format); background: var(--format-bg); }
+.badge.slang { color: var(--slang); background: var(--slang-bg); }
+.badge.base { color: var(--base); background: var(--base-bg); }
+.full { color: var(--muted); font-size: 14px; }
+.group-intro { color: var(--muted); margin-top: -6px; }
+.series { font-size: 14px; color: var(--muted); margin: -20px 0 28px; }
+.series a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <a class="toc-follow" href="https://x.com/daveylan2" target="_blank" rel="noopener">𝕏 @daveylan2</a>
+  <a href="#start">怎么读这本手册</a>
+  <a href="#pick">按目的选缩写</a>
+  <a href="#walkthrough">完整示例</a>
+  <div class="group">缩写详解</div>
+  <a href="#g-length">篇幅和总结</a>
+  <a href="#g-reason">推理方式</a>
+  <a href="#g-frame">思考框架</a>
+  <a href="#g-depth">解释深度和角色</a>
+  <a href="#g-shot">给提示的方式</a>
+  <a href="#g-structure">结构化输出</a>
+  <a href="#g-code">写代码和审查</a>
+  <a href="#g-tone">语气和口语缩写</a>
+  <a href="#tips">用好缩写的几条规则</a>
+  <div class="group">同系列</div>
+  <a href="https://openfabrica.github.io/pstack-guide/">pstack skill 使用教程</a>
+  <a href="https://openfabrica.github.io/pstack-guide/skill-report/">pstack 检查报告</a>
+</nav>
+
+<main>
+<section class="author" aria-label="作者">
+  <div class="author-head">
+    <div class="avatar" aria-hidden="true">M</div>
+    <div class="author-id">
+      <div class="author-name">Mike</div>
+      <div class="author-org">开源组织 <a href="https://github.com/OpenFabrica" target="_blank" rel="noopener">OpenFabrica</a> · <a href="https://openfabrica.dev" target="_blank" rel="noopener">openfabrica.dev</a></div>
+    </div>
+    <a class="follow" href="https://x.com/daveylan2" target="_blank" rel="noopener">在 𝕏 上关注 @daveylan2</a>
+  </div>
+  <div class="featured">
+    <a class="project" href="https://github.com/OpenFabrica/aster" target="_blank" rel="noopener">
+      <div class="project-name">Aster <span class="lang">Swift</span></div>
+      <p>macOS 原生终端工作区。标签、分屏、文件、编辑器和预览在一个窗口里，基于 Ghostty。适合同时管理多个 Claude Code 和 Codex 会话：agent 能读隔壁 pane 的输出，也能给另一个 agent 发提示词。</p>
+      <span class="site">aster.foo</span>
+    </a>
+    <a class="project" href="https://github.com/OpenFabrica/glimmer" target="_blank" rel="noopener">
+      <div class="project-name">Glimmer 微明 <span class="lang">Rust</span></div>
+      <p>跨平台输入法。每个候选词旁边显示译文，打字的同时学外语。停手 0.1 秒就把整句改对。</p>
+      <span class="site">glimmerinput.app</span>
+    </a>
+  </div>
+  <ul class="more-projects">
+    <li><a href="https://github.com/OpenFabrica/tidy" target="_blank" rel="noopener">tidy</a>macOS 磁盘清理，删除前先列出全部内容</li>
+    <li><a href="https://github.com/OpenFabrica/mailfabrica" target="_blank" rel="noopener">mailfabrica</a>桌面邮件客户端，支持多账号、AI 助手、CLI 和 MCP</li>
+    <li><a href="https://github.com/OpenFabrica/piesi" target="_blank" rel="noopener">piesi</a>macOS 原生压缩和解压应用，Rust 核心</li>
+    <li><a href="https://github.com/OpenFabrica/gridfabrica" target="_blank" rel="noopener">gridfabrica</a>纯 Rust 电子表格，桌面和网页都能用</li>
+    <li><a href="https://github.com/OpenFabrica/wordfabrica" target="_blank" rel="noopener">wordfabrica</a>纯 Rust 文字处理，读写 .docx</li>
+  </ul>
+</section>
+
+<h1>AI 提示词常用缩写手册</h1>
+<p class="lead">49 个和 AI 对话时常用的英文缩写和指令。每个都写了是什么意思、什么时候用、怎么写提示词，以及你会得到什么。</p>
+<p class="series">同系列：<a href="https://openfabrica.github.io/pstack-guide/">pstack skill 使用教程</a></p>
+
+<h2 id="start">怎么读这本手册</h2>
+<p>每张卡片的标签说明这个词的来历：</p>
+<table>
+  <tr><th>标签</th><th>意思</th><th>数量</th></tr>
+  <tr><td><span class="badge base">常用</span></td><td>最常见的提示词缩写，直接写就能用。</td><td>13</td></tr>
+  <tr><td><span class="badge paper">论文方法</span></td><td>来自研究论文的提示方法。只写缩写不稳，最好写出步骤。</td><td>4</td></tr>
+  <tr><td><span class="badge frame">思考框架</span></td><td>管理、写作、工程里的思考方法，AI 都熟悉。</td><td>20</td></tr>
+  <tr><td><span class="badge format">格式</span></td><td>控制输出的形式或示例的给法。</td><td>6</td></tr>
+  <tr><td><span class="badge slang">口语</span></td><td>网上和工作中的口语缩写，用来表达语气或态度。</td><td>6</td></tr>
+</table>
+<div class="note">卡片里的「你会得到」描述的是回答通常的样子，不是某个模型的原样输出。不同模型、不同版本的结果会有差别。</div>
+
+<h2 id="pick">按目的选缩写</h2>
+<table>
+  <tr><th>我想……</th><th>用</th></tr>
+  <tr><td>只想要重点</td><td>TL;DR、BLUF</td></tr>
+  <tr><td>怕 AI 算错或编造</td><td>CoT、Self-consistency、CoVe、RTFM</td></tr>
+  <tr><td>方案有好几种，不知道选哪个</td><td>ToT、Pros &amp; Cons、SWOT</td></tr>
+  <tr><td>想提前找风险</td><td>Pre-mortem、Inversion、Devil's advocate</td></tr>
+  <tr><td>找故障的根本原因</td><td>5 Whys、RCA / Postmortem、Repro</td></tr>
+  <tr><td>听不懂一个概念</td><td>ELI5、Feynman、Step-back</td></tr>
+  <tr><td>格式很难说清楚</td><td>One-shot / Few-shot</td></tr>
+  <tr><td>要交给别人照着做</td><td>SOP、Cheat sheet、FAQ</td></tr>
+  <tr><td>写汇报或邮件</td><td>BLUF、Pyramid / SCQA、5W1H</td></tr>
+  <tr><td>定目标、分工</td><td>SMART、OKR / KPI、RACI</td></tr>
+  <tr><td>审查代码</td><td>KISS / DRY / YAGNI、Red team、LGTM / PTAL / nit</td></tr>
+</table>
+
+<h2 id="walkthrough">完整示例：要不要限制 CI 的线程数</h2>
+<p>这是一个真实问题。一个项目的 CI 脚本用 TLA+ 的模型检查器 TLC 验证状态机，线程数写成了 <code>auto</code>。在 18 核的 Mac 上，它会开 18 个线程，机器很卡。下面用几个缩写一步步做决定。</p>
+<p>提示词是真实可用的写法。回答是示意，是按正常回答的样子缩写的，不是原样输出。数据来自在这台 Mac 上的两轮实测。</p>
+<ol class="steps">
+  <li>
+    <p><strong>BLUF：先要结论。</strong></p>
+    <pre><code>BLUF：CI 脚本里 TLC 的线程数该不该从 auto 改成 4？附上我的实测数据：
+auto（18 线程）9–14 秒，平均占 5.9–7.4 核；
+4 线程 16–17 秒，平均占 3.6–3.8 核。</code></pre>
+    <p class="out">该改。CPU 占用约减半，每次多等 2 到 7 秒。后面是理由和适用条件。</p>
+  </li>
+  <li>
+    <p><strong>Pros &amp; Cons：把代价摊开。</strong></p>
+    <pre><code>列出改成 4 线程的 Pros &amp; Cons，按对本地开发和对 CI 分开写。</code></pre>
+    <p class="out">好处：本地同时跑几个任务也不卡。坏处：CI 的 models 步骤会变慢。CI 机器的核数不同，最好用环境变量单独设置。</p>
+  </li>
+  <li>
+    <p><strong>Pre-mortem：先想改完会出什么事。</strong></p>
+    <pre><code>假设改成 4 线程一个月后出了问题。列出最可能的 3 个原因。</code></pre>
+    <p class="out">1. 模型变大后 CI 超时。2. 有人在别的脚本里又写了 auto。3. 环境变量在 CI 里没生效，仍按默认值跑。</p>
+  </li>
+  <li>
+    <p><strong>CoVe：核对它说的事实。</strong></p>
+    <pre><code>上面提到「JAVA_TOOL_OPTIONS 能让 auto 只开 4 个线程」。列出核对问题，逐条说明怎么验证。</code></pre>
+    <p class="out">核对问题：JVM 会读这个变量吗？TLC 的 auto 取的是 JVM 报告的核数吗？验证方法：设置变量后跑一个小模型，看日志是否写着「4 workers on 4 cores」。</p>
+    <p>这一步我们真的跑了，日志确实是「4 workers on 4 cores」。</p>
+  </li>
+  <li>
+    <p><strong>TL;DR：写给团队的一句话。</strong></p>
+    <pre><code>把上面的结论写成 TL;DR，发到团队群里，2 句以内。</code></pre>
+    <p class="out">TLC 默认按全部核数开线程，本地会卡。建议默认 4 线程，CI 用环境变量单独调。</p>
+  </li>
+</ol>
+
+<h2 id="terms">缩写详解</h2>
+<div class="search"><input id="filter" type="search" placeholder="搜索缩写、全称或用途，例如 摘要、风险、BLUF" aria-label="搜索缩写"></div>
+<p id="empty" class="empty">没有匹配的缩写。</p>
+
+<section id="g-length" class="group-section">
+<h2>篇幅和总结</h2>
+<p class="group-intro">控制回答多长、先说什么。</p>
+<article class="card">
+  <header><h3><code>TL;DR</code></h3><span class="full">Too Long; Didn't Read，太长不看</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>把长内容压成几句核心摘要。</dd>
+    <dt>什么时候用</dt><dd>材料太长、你只想知道重点。</dd>
+    <dt>示例</dt><dd><pre><code>这份 30 页的季度报告给我 TL;DR，不超过 5 句。</code></pre></dd>
+    <dt>你会得到</dt><dd>3 到 5 句摘要，每句一个要点。</dd>
+    <dt>要点</dt><dd>写明句数或字数。只写 TL;DR 时，长短由 AI 决定。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>BLUF</code></h3><span class="full">Bottom Line Up Front，结论先行</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>第一句直接给答案，再展开理由。</dd>
+    <dt>什么时候用</dt><dd>你要拿结论去做决定，没时间读铺垫。</dd>
+    <dt>示例</dt><dd><pre><code>BLUF：我们该不该把数据库从 MySQL 换成 Postgres？</code></pre></dd>
+    <dt>你会得到</dt><dd>第一句是「该」或「不该」，后面才是理由和条件。</dd>
+    <dt>要点</dt><dd>和金字塔原理、SCQA 是同一个思路。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Chain of Density</code></h3><span class="full">密度链摘要</span><span class="badge paper">论文方法</span></header>
+  <dl>
+    <dt>作用</dt><dd>分几轮改写摘要。每轮长度不变，多塞进几个关键信息。</dd>
+    <dt>什么时候用</dt><dd>摘要要短，但信息量要大，例如写新闻简报。</dd>
+    <dt>示例</dt><dd><pre><code>用 Chain of Density 的做法总结这篇文章：先写一版 80 字摘要，再改写 3 轮。每轮补进 1 到 2 个漏掉的关键人物、数字或事件，长度不变。</code></pre></dd>
+    <dt>你会得到</dt><dd>4 版摘要，最后一版信息最密。</dd>
+    <dt>要点</dt><dd>出自 2023 年的论文。只写名字时 AI 不一定照做，最好把轮数和规则写出来。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Cheat sheet</code></h3><span class="full">速查表</span><span class="badge format">格式</span></header>
+  <dl>
+    <dt>作用</dt><dd>把一个主题压成一页能扫读的表。</dd>
+    <dt>什么时候用</dt><dd>学新工具、新命令，要一份随手查的资料。</dd>
+    <dt>示例</dt><dd><pre><code>给我一份 git rebase 的 cheat sheet，按「我想……」分行。</code></pre></dd>
+    <dt>你会得到</dt><dd>一张表：左边是要做的事，右边是命令。</dd>
+    <dt>要点</dt><dd>要求「一页以内」，否则容易写成教程。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Verbatim</code></h3><span class="full">逐字照搬</span><span class="badge format">格式</span></header>
+  <dl>
+    <dt>作用</dt><dd>原样保留引用的内容，一个字都不改。</dd>
+    <dt>什么时候用</dt><dd>要引用合同条款、报错信息、原话时。</dd>
+    <dt>示例</dt><dd><pre><code>把下面日志里的报错 verbatim 列出来，再用中文解释每一条。</code></pre></dd>
+    <dt>你会得到</dt><dd>原文放在引用块里，解释另起一行。</dd>
+    <dt>要点</dt><dd>和「改写」「润色」一起用时，写清哪部分不能动。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-reason" class="group-section">
+<h2>推理方式</h2>
+<p class="group-intro">控制 AI 怎么想。多数来自论文，写全称或写清步骤更稳。</p>
+<article class="card">
+  <header><h3><code>CoT</code></h3><span class="full">Chain of Thought，思维链</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>让 AI 一步一步写出推理过程。</dd>
+    <dt>什么时候用</dt><dd>数学题、逻辑题、多步计算。</dd>
+    <dt>示例</dt><dd><pre><code>一步一步算：一件商品先涨价 20%，再降价 20%，现在比原价贵还是便宜？</code></pre></dd>
+    <dt>你会得到</dt><dd>每步一行算式，最后一行给结论：比原价便宜 4%。</dd>
+    <dt>要点</dt><dd>现在的推理模型会自己先思考，CoT 带来的提升比以前小。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>ToT</code></h3><span class="full">Tree of Thoughts，思维树</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>先想几条不同的解法，逐条评估，再选一条。</dd>
+    <dt>什么时候用</dt><dd>问题有多种做法，你不确定哪条好。</dd>
+    <dt>示例</dt><dd><pre><code>列出 3 种给老项目加单元测试的切入点，逐个评估成本和收益，再推荐一个。</code></pre></dd>
+    <dt>你会得到</dt><dd>3 个方案，每个带优缺点，最后一段写推荐和理由。</dd>
+    <dt>要点</dt><dd>ToT 出自 2023 年的论文。只写缩写不稳，像示例这样把「几种、怎么评、怎么选」写出来。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Step-back</code></h3><span class="full">退一步提问</span><span class="badge paper">论文方法</span></header>
+  <dl>
+    <dt>作用</dt><dd>先回答更一般的原理，再回到具体问题。</dd>
+    <dt>什么时候用</dt><dd>问题很具体，但需要先理清背后的概念。</dd>
+    <dt>示例</dt><dd><pre><code>先讲清楚 HTTP 缓存的一般规则，再回答：为什么我改了 CSS，用户看到的还是旧样式？</code></pre></dd>
+    <dt>你会得到</dt><dd>第一段讲原理，第二段把原理套到你的问题上。</dd>
+    <dt>要点</dt><dd>出自 2023 年 Google DeepMind 的论文。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Self-consistency</code></h3><span class="full">自洽投票</span><span class="badge paper">论文方法</span></header>
+  <dl>
+    <dt>作用</dt><dd>让 AI 用不同思路解几遍，取最一致的答案。</dd>
+    <dt>什么时候用</dt><dd>有标准答案的题，你担心一次算错。</dd>
+    <dt>示例</dt><dd><pre><code>用 3 种不同的方法估算北京有多少家咖啡店，比较结果，给出最可信的区间。</code></pre></dd>
+    <dt>你会得到</dt><dd>3 次估算，加上它们重合的区间。</dd>
+    <dt>要点</dt><dd>出自 2022 年的论文。适合有确定答案的题，开放问题效果有限。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>CoVe</code></h3><span class="full">Chain of Verification，验证链</span><span class="badge paper">论文方法</span></header>
+  <dl>
+    <dt>作用</dt><dd>先回答，再列核对问题逐条自查，最后改正。</dd>
+    <dt>什么时候用</dt><dd>回答里有很多事实，你担心 AI 编造。</dd>
+    <dt>示例</dt><dd><pre><code>先回答 SQLite 支持哪些并发写入方式。然后列 5 个核对问题逐条自查，最后给出改正后的版本。</code></pre></dd>
+    <dt>你会得到</dt><dd>初稿、核对清单、改正后的终稿三部分。</dd>
+    <dt>要点</dt><dd>出自 2023 年 Meta 的论文。它能减少编造，但不能代替你查原始资料。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>RTFM</code></h3><span class="full">Read The Fine Manual，去读手册</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>要求 AI 只根据你给的文档回答。</dd>
+    <dt>什么时候用</dt><dd>技术问答，你手上有官方文档。</dd>
+    <dt>示例</dt><dd><pre><code>只根据下面这份 API 文档回答。文档里没有写的，直接说「文档没写」。</code></pre></dd>
+    <dt>你会得到</dt><dd>每个回答都能在文档里找到出处，查不到的会明说。</dd>
+    <dt>要点</dt><dd>RTFM 在提示词里不常见。示例里那句「文档里没有就说没有」比缩写更管用。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-frame" class="group-section">
+<h2>思考框架</h2>
+<p class="group-intro">让 AI 换一个角度看问题，找出你没想到的地方。</p>
+<article class="card">
+  <header><h3><code>First principles</code></h3><span class="full">第一性原理</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>拆到最基本的事实，再从头推导。</dd>
+    <dt>什么时候用</dt><dd>行业惯例可能是错的，你想重新算一遍。</dd>
+    <dt>示例</dt><dd><pre><code>用第一性原理算一下：自己搭 NAS 和买云盘，5 年总成本各是多少？</code></pre></dd>
+    <dt>你会得到</dt><dd>先列硬盘、电费、订阅这些基本成本，再逐项相加比较。</dd>
+    <dt>要点</dt><dd>要求它写出每个假设，你才能检查哪个数字不对。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>5 Whys</code></h3><span class="full">连问五个为什么</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>从一个现象开始连续追问为什么，找到根本原因。</dd>
+    <dt>什么时候用</dt><dd>故障复盘、问题反复出现。</dd>
+    <dt>示例</dt><dd><pre><code>用 5 Whys 分析：为什么上线后首页加载变慢了？每一层都写证据。</code></pre></dd>
+    <dt>你会得到</dt><dd>5 层因果链，最后一层是要修的根因。</dd>
+    <dt>要点</dt><dd>要求每层带证据，不然 AI 会顺着猜下去。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Pre-mortem</code></h3><span class="full">事前验尸</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>假设项目已经失败，倒推失败的原因。</dd>
+    <dt>什么时候用</dt><dd>方案开工前，想提前找风险。</dd>
+    <dt>示例</dt><dd><pre><code>假设 6 个月后这次系统迁移失败了。列出最可能的 5 个原因，以及现在能做的预防措施。</code></pre></dd>
+    <dt>你会得到</dt><dd>一张风险表：原因、可能性、预防措施。</dd>
+    <dt>要点</dt><dd>比直接问「有什么风险」更容易得到具体答案。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Devil's advocate</code></h3><span class="full">唱反调</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>让 AI 专门反对你的观点，找漏洞。</dd>
+    <dt>什么时候用</dt><dd>你已经倾向一个决定，担心自己有偏见。</dd>
+    <dt>示例</dt><dd><pre><code>我打算辞职全职做独立开发。请你唱反调，给出最有力的 5 条反对理由。</code></pre></dd>
+    <dt>你会得到</dt><dd>5 条反对理由，每条都针对你的情况。</dd>
+    <dt>要点</dt><dd>AI 默认会附和你。明确要它反对，才能听到另一面。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Steelman</code></h3><span class="full">最强版本（反义词 Strawman）</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>先把对方观点说到最强，再反驳。Strawman 是故意说弱再反驳。</dd>
+    <dt>什么时候用</dt><dd>要回应不同意见，又不想被说成曲解。</dd>
+    <dt>示例</dt><dd><pre><code>先 steelman「远程办公降低效率」这个观点，再给出我的反驳。</code></pre></dd>
+    <dt>你会得到</dt><dd>对方观点的最强表述，加上针对它的反驳。</dd>
+    <dt>要点</dt><dd>反驳最强版本，说服力才高。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Inversion</code></h3><span class="full">逆向思考</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>先问怎样一定会失败，再避开这些做法。</dd>
+    <dt>什么时候用</dt><dd>目标模糊，正面想不出办法。</dd>
+    <dt>示例</dt><dd><pre><code>怎样做能保证新员工第一周就想离职？列出来，再把每条反过来，变成入职清单。</code></pre></dd>
+    <dt>你会得到</dt><dd>一组「一定失败的做法」，以及对应的正面清单。</dd>
+    <dt>要点</dt><dd>常和 Pre-mortem 一起用。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Occam's razor</code></h3><span class="full">奥卡姆剃刀</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>有几种解释时，先选假设最少的那种。</dd>
+    <dt>什么时候用</dt><dd>排查问题时想法太多，需要排出先后。</dd>
+    <dt>示例</dt><dd><pre><code>按奥卡姆剃刀给这 4 个可能的故障原因排序，说明先查哪个。</code></pre></dd>
+    <dt>你会得到</dt><dd>按假设多少排好的原因列表。</dd>
+    <dt>要点</dt><dd>它只决定先查哪个，不能证明哪个对。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Second-order thinking</code></h3><span class="full">二阶思考</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>不只看直接结果，还要问「然后呢」。</dd>
+    <dt>什么时候用</dt><dd>政策、定价、规则这类改动，后续影响大。</dd>
+    <dt>示例</dt><dd><pre><code>如果我们把免费版的额度减半，一阶和二阶影响分别是什么？</code></pre></dd>
+    <dt>你会得到</dt><dd>两层影响，例如收入先涨，之后口碑和新用户可能下降。</dd>
+    <dt>要点</dt><dd>可以要求它写到三阶，但越往后越不确定。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Rubber duck</code></h3><span class="full">小黄鸭调试</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>你讲思路，AI 只追问，不直接给答案。</dd>
+    <dt>什么时候用</dt><dd>卡住了，想自己把问题理清。</dd>
+    <dt>示例</dt><dd><pre><code>当我的小黄鸭。我讲这个 bug，你只提问，不给答案。</code></pre></dd>
+    <dt>你会得到</dt><dd>一连串追问，帮你发现自己漏掉的地方。</dd>
+    <dt>要点</dt><dd>说清「只提问」，不然 AI 会忍不住直接给答案。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-depth" class="group-section">
+<h2>解释深度和角色</h2>
+<p class="group-intro">控制讲得多浅、站在谁的立场讲。</p>
+<article class="card">
+  <header><h3><code>ELI5 / ELI10</code></h3><span class="full">Explain Like I'm 5 / 10，讲给 5 岁或 10 岁孩子听</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>用孩子能懂的话解释。数字越小越通俗。</dd>
+    <dt>什么时候用</dt><dd>第一次接触一个概念。</dd>
+    <dt>示例</dt><dd><pre><code>ELI5：区块链是什么？</code></pre></dd>
+    <dt>你会得到</dt><dd>一个生活里的比喻，没有术语。</dd>
+    <dt>要点</dt><dd>ELI12、ELI15 会保留少量基础概念。想要专业版，直接说「按资深工程师的水平讲」。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Feynman</code></h3><span class="full">费曼技巧</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>用大白话和类比讲清楚，并指出最容易理解错的地方。</dd>
+    <dt>什么时候用</dt><dd>要给别人讲一个概念，或检查自己是不是真懂了。</dd>
+    <dt>示例</dt><dd><pre><code>用费曼技巧讲解复利。最后列出 3 个常见误解。</code></pre></dd>
+    <dt>你会得到</dt><dd>一段白话解释、一个类比、3 个常见误解。</dd>
+    <dt>要点</dt><dd>也可以反过来：你先讲，让 AI 指出你讲错和讲漏的地方。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>POV / Act as</code></h3><span class="full">Point of View，设定视角和角色</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>让 AI 站在某个角色的立场回答。</dd>
+    <dt>什么时候用</dt><dd>需要专业视角，或想听不同的人怎么看。</dd>
+    <dt>示例</dt><dd><pre><code>Act as 一位做了 10 年 B 端产品的经理，评审这份需求文档。</code></pre></dd>
+    <dt>你会得到</dt><dd>按这个角色关心的点给意见，例如权限、审批流、交付成本。</dd>
+    <dt>要点</dt><dd>角色能改变关注点，不能给 AI 增加它没有的知识。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-shot" class="group-section">
+<h2>给提示的方式</h2>
+<p class="group-intro">控制你给 AI 多少示例。</p>
+<article class="card">
+  <header><h3><code>Zero-shot</code></h3><span class="full">零样本</span><span class="badge format">格式</span></header>
+  <dl>
+    <dt>作用</dt><dd>不给示例，直接下指令。</dd>
+    <dt>什么时候用</dt><dd>任务简单、格式没有要求。</dd>
+    <dt>示例</dt><dd><pre><code>把这段话翻译成英文。</code></pre></dd>
+    <dt>你会得到</dt><dd>直接给出结果。</dd>
+    <dt>要点</dt><dd>结果不稳定时，改用 Few-shot。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>One-shot / Few-shot</code></h3><span class="full">单样本 / 少样本</span><span class="badge format">格式</span></header>
+  <dl>
+    <dt>作用</dt><dd>先给 1 个或几个示例，让 AI 照着做。</dd>
+    <dt>什么时候用</dt><dd>格式或风格很难用文字说清。</dd>
+    <dt>示例</dt><dd><pre><code>按下面 2 个例子的格式，把剩下 20 个商品写成标题：
+例 1：苹果 → 【产地直发】烟台红富士 5 斤
+例 2：牛奶 → 【当天鲜奶】全脂纯牛奶 1L×12</code></pre></dd>
+    <dt>你会得到</dt><dd>20 个标题，格式和示例一致。</dd>
+    <dt>要点</dt><dd>示例要有差异。示例太像，AI 会照抄里面的词。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-structure" class="group-section">
+<h2>结构化输出</h2>
+<p class="group-intro">让回答按固定的格式排好。</p>
+<article class="card">
+  <header><h3><code>FAQ</code></h3><span class="full">Frequently Asked Questions，常见问题</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>把资料整理成一问一答。</dd>
+    <dt>什么时候用</dt><dd>写产品说明、帮助文档、客服话术。</dd>
+    <dt>示例</dt><dd><pre><code>把这份退款政策整理成 FAQ，最多 8 个问题，按用户最可能问的顺序排。</code></pre></dd>
+    <dt>你会得到</dt><dd>8 组问答，问题用用户的口吻写。</dd>
+    <dt>要点</dt><dd>要求「用用户的话提问」，问题才不会写成公文标题。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>SOP</code></h3><span class="full">Standard Operating Procedure，标准作业程序</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>把任务拆成照着就能做的步骤。</dd>
+    <dt>什么时候用</dt><dd>要交接工作，或想让流程每次都一样。</dd>
+    <dt>示例</dt><dd><pre><code>写一份新服务器上线的 SOP，每步一个动作，写明怎么确认这步做对了。</code></pre></dd>
+    <dt>你会得到</dt><dd>编号步骤，每步带检查方法。</dd>
+    <dt>要点</dt><dd>要求每步带「怎么确认」，SOP 才能用来核对。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>SWOT</code></h3><span class="full">优势、劣势、机会、威胁</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>从四个维度分析一个项目或决定。</dd>
+    <dt>什么时候用</dt><dd>做商业判断、写方案。</dd>
+    <dt>示例</dt><dd><pre><code>对「在小区开一家自助洗衣店」做 SWOT 分析，每格最多 3 条。</code></pre></dd>
+    <dt>你会得到</dt><dd>2×2 的四格表。</dd>
+    <dt>要点</dt><dd>限制每格条数，不然会写成长清单。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Pros &amp; Cons</code></h3><span class="full">优缺点对比</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>客观列出一个方案的好处和坏处。</dd>
+    <dt>什么时候用</dt><dd>两三个选项之间做选择。</dd>
+    <dt>示例</dt><dd><pre><code>对比 SQLite 和 Postgres 用在个人记账 App 里的 Pros &amp; Cons，最后给结论。</code></pre></dd>
+    <dt>你会得到</dt><dd>一张对比表加一句结论。</dd>
+    <dt>要点</dt><dd>加一句「最后给结论」，避免它只列不选。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>MECE</code></h3><span class="full">相互独立，完全穷尽</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>分类时各项不重叠、不遗漏。</dd>
+    <dt>什么时候用</dt><dd>拆解问题、做分类、列清单。</dd>
+    <dt>示例</dt><dd><pre><code>按 MECE 原则拆解「用户流失」的原因。</code></pre></dd>
+    <dt>你会得到</dt><dd>几个互不重叠的大类，每类下面再细分。</dd>
+    <dt>要点</dt><dd>来自麦肯锡。可以让 AI 自查哪两类有重叠。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Pyramid / SCQA</code></h3><span class="full">金字塔原理：情境、冲突、问题、答案</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>先给结论，再用分论点支撑。SCQA 是常用的开头写法。</dd>
+    <dt>什么时候用</dt><dd>写汇报、邮件、方案。</dd>
+    <dt>示例</dt><dd><pre><code>用 SCQA 结构写一封邮件，说服老板给项目加一个人。</code></pre></dd>
+    <dt>你会得到</dt><dd>一封按情境、冲突、问题、答案顺序写的邮件。</dd>
+    <dt>要点</dt><dd>BLUF 管第一句，金字塔管整篇的结构。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>STAR</code></h3><span class="full">情境、任务、行动、结果</span><span class="badge format">格式</span></header>
+  <dl>
+    <dt>作用</dt><dd>按四段讲一件做过的事。</dd>
+    <dt>什么时候用</dt><dd>写简历、准备面试、写复盘。</dd>
+    <dt>示例</dt><dd><pre><code>用 STAR 改写这段经历：我负责优化了公司的部署流程。</code></pre></dd>
+    <dt>你会得到</dt><dd>四段文字，结果里带数字。</dd>
+    <dt>要点</dt><dd>没有数字时，AI 可能编一个。要求它用占位符标出要你补的数字。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>5W1H</code></h3><span class="full">何事、何人、何时、何地、为何、如何</span><span class="badge format">格式</span></header>
+  <dl>
+    <dt>作用</dt><dd>按六个问题把一件事说全。</dd>
+    <dt>什么时候用</dt><dd>写通知、事故报告、新闻稿。</dd>
+    <dt>示例</dt><dd><pre><code>用 5W1H 整理昨晚支付故障的事故通报。</code></pre></dd>
+    <dt>你会得到</dt><dd>六项齐全的通报。</dd>
+    <dt>要点</dt><dd>缺哪项，AI 会标出来，正好提醒你去补。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>SMART</code></h3><span class="full">具体、可衡量、可达成、相关、有期限</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>把模糊的目标改成能检查的目标。</dd>
+    <dt>什么时候用</dt><dd>定目标、写计划、做年度规划。</dd>
+    <dt>示例</dt><dd><pre><code>把「今年提升英语」改写成 SMART 目标。</code></pre></dd>
+    <dt>你会得到</dt><dd>例如：12 月 31 日前雅思口语从 5.5 到 6.5，每周练 3 次。</dd>
+    <dt>要点</dt><dd>目标是否「可达成」只有你知道，要自己判断。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>OKR / KPI</code></h3><span class="full">目标与关键结果 / 关键绩效指标</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>OKR 写方向和衡量方法，KPI 是要盯住的指标。</dd>
+    <dt>什么时候用</dt><dd>团队定目标、写季度计划。</dd>
+    <dt>示例</dt><dd><pre><code>为一个 5 人的客服团队写下季度 OKR：1 个目标，3 个关键结果。</code></pre></dd>
+    <dt>你会得到</dt><dd>1 个目标和 3 个能衡量的关键结果。</dd>
+    <dt>要点</dt><dd>关键结果要是数字。如果它写成了任务清单，让它改写。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>RACI</code></h3><span class="full">执行、负责、咨询、知会</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>给每项任务标清楚谁做、谁拍板、问谁、通知谁。</dd>
+    <dt>什么时候用</dt><dd>跨部门项目分工不清。</dd>
+    <dt>示例</dt><dd><pre><code>为「官网改版」项目做一张 RACI 表，角色有产品、设计、前端、法务。</code></pre></dd>
+    <dt>你会得到</dt><dd>一张任务 × 角色的表格，每格填 R、A、C 或 I。</dd>
+    <dt>要点</dt><dd>每项任务只能有一个 A，可以让 AI 检查这一条。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>AIDA / PAS</code></h3><span class="full">注意、兴趣、欲望、行动 / 痛点、放大、解决</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>两种常用的文案结构。</dd>
+    <dt>什么时候用</dt><dd>写广告、落地页、推文。</dd>
+    <dt>示例</dt><dd><pre><code>用 PAS 结构给一款番茄钟 App 写 3 版推广文案，每版不超过 80 字。</code></pre></dd>
+    <dt>你会得到</dt><dd>3 版文案，每版都按痛点、放大、解决展开。</dd>
+    <dt>要点</dt><dd>AIDA 适合长文案，PAS 适合短文案。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-code" class="group-section">
+<h2>写代码和审查</h2>
+<p class="group-intro">工程师之间的常用词，AI 都认识。</p>
+<article class="card">
+  <header><h3><code>KISS / DRY / YAGNI</code></h3><span class="full">保持简单 / 不重复 / 用不到就先别写</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>三条常用的编码原则。</dd>
+    <dt>什么时候用</dt><dd>审查代码，或让 AI 别过度设计。</dd>
+    <dt>示例</dt><dd><pre><code>按 KISS 和 YAGNI 审查这段代码，指出可以删掉的抽象。</code></pre></dd>
+    <dt>你会得到</dt><dd>一份可删减的清单，每条附理由。</dd>
+    <dt>要点</dt><dd>DRY 和 YAGNI 有时冲突。只有两处重复时，抽函数可能反而更复杂。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>MVP / PoC</code></h3><span class="full">最小可用产品 / 概念验证</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>MVP 是能给用户用的最小版本，PoC 只证明一件事能做到。</dd>
+    <dt>什么时候用</dt><dd>新想法要先验证。</dd>
+    <dt>示例</dt><dd><pre><code>我想做一个记账 App。帮我划出 MVP 范围：第一版只做哪 3 个功能？</code></pre></dd>
+    <dt>你会得到</dt><dd>3 个功能，以及暂时不做的清单。</dd>
+    <dt>要点</dt><dd>让它写「不做什么」，范围才收得住。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Repro</code></h3><span class="full">最小复现</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>用最少的步骤和代码让问题重现。</dd>
+    <dt>什么时候用</dt><dd>报 bug、问问题、提 issue。</dd>
+    <dt>示例</dt><dd><pre><code>帮我把这个 bug 缩成最小 repro：只留下能触发报错的代码。</code></pre></dd>
+    <dt>你会得到</dt><dd>一段尽量短的代码和复现步骤。</dd>
+    <dt>要点</dt><dd>AI 缩出来的 repro 要自己跑一遍，确认还能复现。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>RCA / Postmortem</code></h3><span class="full">根因分析 / 事故复盘</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>找到问题的根本原因，写成复盘文档。</dd>
+    <dt>什么时候用</dt><dd>线上故障之后。</dd>
+    <dt>示例</dt><dd><pre><code>根据这份时间线写一份 postmortem：影响、根因、时间线、改进项。不追究个人责任。</code></pre></dd>
+    <dt>你会得到</dt><dd>一份结构完整的复盘文档。</dd>
+    <dt>要点</dt><dd>写明「不追究个人责任」，复盘才会写机制，不写人。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>LGTM / PTAL / nit</code></h3><span class="full">看着没问题 / 请再看一下 / 小问题</span><span class="badge slang">口语</span></header>
+  <dl>
+    <dt>作用</dt><dd>代码审查里的常用回复。</dd>
+    <dt>什么时候用</dt><dd>让 AI 审查代码时，按严重程度分开写。</dd>
+    <dt>示例</dt><dd><pre><code>审查这个 PR。重要问题单独列出，风格类的小问题标 nit。</code></pre></dd>
+    <dt>你会得到</dt><dd>问题清单，nit 和重要问题分开。</dd>
+    <dt>要点</dt><dd>nit 表示不改也能合并。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>WIP / TBD</code></h3><span class="full">进行中 / 待定</span><span class="badge slang">口语</span></header>
+  <dl>
+    <dt>作用</dt><dd>标出还没完成或还没决定的部分。</dd>
+    <dt>什么时候用</dt><dd>把半成品交给 AI 继续写。</dd>
+    <dt>示例</dt><dd><pre><code>这份文档是 WIP。标 TBD 的地方先跳过，只润色已经写完的部分。</code></pre></dd>
+    <dt>你会得到</dt><dd>只改完成的部分，TBD 原样保留。</dd>
+    <dt>要点</dt><dd>写明 TBD 不要动，不然 AI 会替你编内容。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>Red team</code></h3><span class="full">红队</span><span class="badge frame">思考框架</span></header>
+  <dl>
+    <dt>作用</dt><dd>让 AI 扮演攻击者，找安全漏洞。</dd>
+    <dt>什么时候用</dt><dd>上线前审查登录、权限、支付这类代码。</dd>
+    <dt>示例</dt><dd><pre><code>Red team 这个登录接口：列出你会尝试的 5 种攻击，以及代码里对应的防御在哪。</code></pre></dd>
+    <dt>你会得到</dt><dd>攻击方式和对应防御的对照表，缺防御的会标出来。</dd>
+    <dt>要点</dt><dd>只用于你有权测试的系统。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="g-tone" class="group-section">
+<h2>语气和口语缩写</h2>
+<p class="group-intro">告诉 AI 内容的尺度，或你对一句话有多确定。</p>
+<article class="card">
+  <header><h3><code>SFW / NSFW</code></h3><span class="full">Safe / Not Safe For Work，适合 / 不适合工作场合</span><span class="badge base">常用</span></header>
+  <dl>
+    <dt>作用</dt><dd>限制内容的尺度。</dd>
+    <dt>什么时候用</dt><dd>内容要发到工作群或公开场合。</dd>
+    <dt>示例</dt><dd><pre><code>写一段年会开场白，要 SFW，可以幽默，但不要拿同事开玩笑。</code></pre></dd>
+    <dt>你会得到</dt><dd>一段适合公开场合的文字。</dd>
+    <dt>要点</dt><dd>写明具体边界，比只写 SFW 更可靠。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>FYI</code></h3><span class="full">For Your Information，供参考</span><span class="badge slang">口语</span></header>
+  <dl>
+    <dt>作用</dt><dd>告诉 AI 这段是背景信息，不需要处理。</dd>
+    <dt>什么时候用</dt><dd>提示词里混着背景资料和任务。</dd>
+    <dt>示例</dt><dd><pre><code>FYI：我们的用户主要是中老年人。任务：改写下面这段操作说明。</code></pre></dd>
+    <dt>你会得到</dt><dd>AI 把背景当约束，只处理任务部分。</dd>
+    <dt>要点</dt><dd>背景和任务分开写，AI 更不容易搞混。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>IIRC / AFAIK</code></h3><span class="full">如果我没记错 / 据我所知</span><span class="badge slang">口语</span></header>
+  <dl>
+    <dt>作用</dt><dd>表示你对这句话不完全确定。</dd>
+    <dt>什么时候用</dt><dd>你凭记忆说了一个事实，想让 AI 核实。</dd>
+    <dt>示例</dt><dd><pre><code>IIRC，Python 3.12 去掉了 distutils，对吗？</code></pre></dd>
+    <dt>你会得到</dt><dd>AI 会先确认或纠正这个说法，再继续回答。</dd>
+    <dt>要点</dt><dd>AI 也可能记错。重要的事实要看官方文档。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>YMMV</code></h3><span class="full">Your Mileage May Vary，因人而异</span><span class="badge slang">口语</span></header>
+  <dl>
+    <dt>作用</dt><dd>提醒结果会因环境不同而不同。</dd>
+    <dt>什么时候用</dt><dd>让 AI 写建议时注明适用条件。</dd>
+    <dt>示例</dt><dd><pre><code>给我 3 条提升 Mac 续航的建议，每条写清楚 YMMV 的条件。</code></pre></dd>
+    <dt>你会得到</dt><dd>每条建议后面附适用条件。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>IMO / IMHO</code></h3><span class="full">In My (Humble) Opinion，在我看来</span><span class="badge slang">口语</span></header>
+  <dl>
+    <dt>作用</dt><dd>标出这是你的观点，不是事实。</dd>
+    <dt>什么时候用</dt><dd>想让 AI 区分你的看法和客观信息。</dd>
+    <dt>示例</dt><dd><pre><code>IMO 这个函数名不清楚。你觉得呢？给出更好的名字。</code></pre></dd>
+    <dt>你会得到</dt><dd>对你观点的回应，加上几个候选名字。</dd>
+    <dt>要点</dt><dd>AI 倾向于同意你。想听真话，加一句「不同意就直说」。</dd>
+  </dl>
+</article>
+</section>
+
+<h2 id="tips">用好缩写的几条规则</h2>
+<ol>
+  <li><strong>缩写不是开关。</strong>TL;DR、ELI5 这类词 AI 很熟。ToT、CoVe、Chain of Density 原本是论文里的方法名，只写缩写时，AI 不一定按原方法执行。把要它做的步骤写出来更稳。</li>
+  <li><strong>写清楚数量和边界。</strong>「TL;DR，3 句以内」比「TL;DR」可靠。「SWOT，每格最多 3 条」比「SWOT」可靠。</li>
+  <li><strong>可以组合。</strong>常见组合：BLUF + Pros &amp; Cons 做决定；Pre-mortem + SOP 做上线计划；ELI5 + Feynman 学新概念。</li>
+  <li><strong>AI 容易附和你。</strong>用 Devil's advocate、Steelman，或者加一句「不同意就直说」，才能听到反对意见。</li>
+  <li><strong>事实要另外核对。</strong>CoVe 和 RTFM 能减少编造，但不能代替官方文档和实测。</li>
+</ol>
+
+<footer class="credit">
+  <p>本页由 <a href="https://x.com/daveylan2" target="_blank" rel="noopener">Mike</a> 整理。论文方法只写了提出年份；需要原文时，用方法名加 arXiv 搜索。</p>
+</footer>
+</main>
+</div>
+
+<script>
+const filterInput = document.getElementById("filter");
+const emptyMessage = document.getElementById("empty");
+const cards = [...document.querySelectorAll(".card")];
+const groupSections = [...document.querySelectorAll(".group-section")];
+
+function applyFilter() {
+  const query = filterInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  for (const card of cards) {
+    const isMatch = !query || card.textContent.toLowerCase().includes(query);
+    card.style.display = isMatch ? "" : "none";
+    if (isMatch) visibleCount++;
+  }
+  for (const section of groupSections) {
+    const hasVisibleCard = [...section.querySelectorAll(".card")].some((card) => card.style.display !== "none");
+    section.style.display = hasVisibleCard ? "" : "none";
+  }
+  emptyMessage.style.display = visibleCount ? "none" : "block";
+}
+
+filterInput.addEventListener("input", applyFilter);
+
+const tocLinks = [...document.querySelectorAll('nav.toc a[href^="#"]')];
+const tocTargets = tocLinks.map((link) => document.querySelector(link.getAttribute("href")));
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const index = tocTargets.indexOf(entry.target);
+    tocLinks.forEach((link, linkIndex) => link.classList.toggle("active", linkIndex === index));
+  }
+}, { rootMargin: "0px 0px -70% 0px" });
+tocTargets.forEach((target) => target && sectionObserver.observe(target));
+</script>
+</body>
+</html>
