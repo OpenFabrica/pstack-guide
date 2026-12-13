@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>土豆姐新词手册</title>
+<meta name="description" content="lauren（@poteto，pstack 作者）推文里的 46 个新词和说法：中文解释、什么时候用、提示词示例。">
+<meta property="og:title" content="土豆姐新词手册">
+<meta property="og:description" content="lauren（@poteto，pstack 作者）推文里的 46 个新词和说法：中文解释、什么时候用、提示词示例。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@daveylan2">
+<meta name="twitter:creator" content="@daveylan2">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://openfabrica.github.io/pstack-guide/poteto-words/">
+<meta property="og:image" content="https://openfabrica.github.io/pstack-guide/poteto-words/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://openfabrica.github.io/pstack-guide/poteto-words/cover.png">
+<meta name="twitter:image:alt" content="土豆姐新词手册">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --line: #e6e1d8;
+  --accent: #b4532a;
+  --code-bg: #f3f0ea;
+  --auto: #2f7d4f;
+  --auto-bg: #e3f2e8;
+  --manual: #3d5a9e;
+  --manual-bg: #e6ecf8;
+  --leaf: #7a5a12;
+  --leaf-bg: #f6edd5;
+  --warn-bg: #fdf1e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a18;
+    --panel: #242320;
+    --text: #ebe7e0;
+    --muted: #a39d93;
+    --line: #3a3833;
+    --accent: #e08a5f;
+    --code-bg: #2e2c28;
+    --auto: #7fd19e;
+    --auto-bg: #1f3a29;
+    --manual: #9db5ec;
+    --manual-bg: #26304a;
+    --leaf: #e3c27a;
+    --leaf-bg: #3b3220;
+    --warn-bg: #3a2a1f;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  font-size: 14px;
+}
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: 3px 0 3px 10px; border-left: 2px solid transparent; }
+nav.toc a:hover { color: var(--text); }
+nav.toc a.active { color: var(--accent); border-left-color: var(--accent); }
+nav.toc .group { margin: 14px 0 4px; font-weight: 600; color: var(--text); }
+main { min-width: 0; }
+h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 56px 0 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; margin: 0; }
+p { margin: 0 0 12px; }
+.lead { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+.author {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 22px 24px 18px;
+  margin-bottom: 36px;
+}
+.author a { color: inherit; }
+.author-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700;
+}
+.author-id { flex: 1; min-width: 200px; }
+.author-name { font-size: 22px; font-weight: 700; line-height: 1.3; }
+.author-org { color: var(--muted); font-size: 14px; }
+.author-org a { color: var(--accent); text-decoration: none; }
+.follow {
+  background: #000; color: #fff !important;
+  text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 10px 18px; border-radius: 999px; white-space: nowrap;
+}
+.follow:hover { background: #333; }
+@media (prefers-color-scheme: dark) {
+  .follow { background: #fff; color: #000 !important; }
+  .follow:hover { background: #ddd; }
+}
+.featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 14px; }
+.project {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.project:hover { border-color: var(--accent); transform: translateY(-2px); }
+.project-name { font-size: 18px; font-weight: 700; }
+.project p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 6px 0 8px; flex: 1; }
+.lang { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--code-bg); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.site { font-size: 13px; color: var(--accent); }
+.more-projects { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; font-size: 14px; color: var(--muted); }
+.more-projects a { color: var(--text); font-weight: 600; margin-right: 8px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.more-projects a:hover { border-color: var(--accent); }
+nav.toc .toc-follow { color: var(--accent); font-weight: 600; margin-bottom: 10px; border-left-color: var(--accent); }
+@media (max-width: 860px) {
+  .featured, .more-projects { grid-template-columns: 1fr; }
+}
+code { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0 12px; }
+pre code { background: none; padding: 0; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+table:not(#principles) td code { white-space: nowrap; }
+#principles td code { word-break: break-all; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.auto { color: var(--auto); background: var(--auto-bg); }
+.badge.manual { color: var(--manual); background: var(--manual-bg); }
+.badge.leaf { color: var(--leaf); background: var(--leaf-bg); }
+.badge.local { color: var(--accent); background: var(--warn-bg); }
+.note { background: var(--warn-bg); border-radius: 8px; padding: 12px 16px; margin: 12px 0 16px; }
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 12px 0;
+}
+.search input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.card header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.card h3 code { font-size: 17px; background: none; padding: 0; }
+.card dl { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 14px; }
+.card dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.card dd { margin: 0; }
+.card dd pre { margin: 0; }
+.card ul { margin: 0; padding-left: 20px; }
+.credit { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.credit a { color: var(--accent); }
+.empty { display: none; color: var(--muted); padding: 24px 0; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 22px; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px;
+}
+.out { border-left: 3px solid var(--line); padding-left: 12px; color: var(--muted); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { display: none; }
+  .card dl { grid-template-columns: 1fr; }
+  .card dt { padding-top: 8px; }
+}
+
+.badge.base { color: var(--accent); background: var(--warn-bg); }
+.badge.base a { color: inherit; text-decoration: none; }
+.full { color: var(--muted); font-size: 14px; }
+.group-intro { color: var(--muted); margin-top: -6px; }
+.vocab .zh { color: var(--muted); font-size: 13px; }
+.vocab td:first-child { width: 30%; }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <a class="toc-follow" href="https://x.com/daveylan2" target="_blank" rel="noopener">𝕏 @daveylan2</a>
+  <a href="#start">怎么读</a>
+  <a href="#latest">最近更新</a>
+  <a href="#coined">她的说法</a>
+  <div class="group">词表</div>
+  <a href="#v-2128224903812006072">2026-12-02 的词表</a>
+  <a href="#v-2131783153215766591">2026-12-12 的词表</a>
+  <div class="group">同系列</div>
+  <a href="https://openfabrica.github.io/pstack-guide/">pstack skill 使用教程</a>
+  <a href="https://openfabrica.github.io/pstack-guide/prompt-terms/">AI 提示词常用缩写手册</a>
+</nav>
+
+<main>
+<section class="author" aria-label="作者">
+  <div class="author-head">
+    <div class="avatar" aria-hidden="true">M</div>
+    <div class="author-id">
+      <div class="author-name">Mike</div>
+      <div class="author-org">开源组织 <a href="https://github.com/OpenFabrica" target="_blank" rel="noopener">OpenFabrica</a> · <a href="https://openfabrica.dev" target="_blank" rel="noopener">openfabrica.dev</a></div>
+    </div>
+    <a class="follow" href="https://x.com/daveylan2" target="_blank" rel="noopener">在 𝕏 上关注 @daveylan2</a>
+  </div>
+  <div class="featured">
+    <a class="project" href="https://github.com/OpenFabrica/aster" target="_blank" rel="noopener">
+      <div class="project-name">Aster <span class="lang">Swift</span></div>
+      <p>macOS 原生终端工作区。标签、分屏、文件、编辑器和预览在一个窗口里，基于 Ghostty。适合同时管理多个 Claude Code 和 Codex 会话：agent 能读隔壁 pane 的输出，也能给另一个 agent 发提示词。</p>
+      <span class="site">aster.foo</span>
+    </a>
+    <a class="project" href="https://github.com/OpenFabrica/glimmer" target="_blank" rel="noopener">
+      <div class="project-name">Glimmer 微明 <span class="lang">Rust</span></div>
+      <p>跨平台输入法。每个候选词旁边显示译文，打字的同时学外语。停手 0.1 秒就把整句改对。</p>
+      <span class="site">glimmerinput.app</span>
+    </a>
+  </div>
+  <ul class="more-projects">
+    <li><a href="https://github.com/OpenFabrica/tidy" target="_blank" rel="noopener">tidy</a>macOS 磁盘清理，删除前先列出全部内容</li>
+    <li><a href="https://github.com/OpenFabrica/mailfabrica" target="_blank" rel="noopener">mailfabrica</a>桌面邮件客户端，支持多账号、AI 助手、CLI 和 MCP</li>
+    <li><a href="https://github.com/OpenFabrica/piesi" target="_blank" rel="noopener">piesi</a>macOS 原生压缩和解压应用，Rust 核心</li>
+    <li><a href="https://github.com/OpenFabrica/gridfabrica" target="_blank" rel="noopener">gridfabrica</a>纯 Rust 电子表格，桌面和网页都能用</li>
+    <li><a href="https://github.com/OpenFabrica/wordfabrica" target="_blank" rel="noopener">wordfabrica</a>纯 Rust 文字处理，读写 .docx</li>
+  </ul>
+</section>
+
+<h1>土豆姐新词手册</h1>
+<p class="lead">土豆姐是 lauren（<a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto</a>），pstack 的作者。她常在推文里造新说法，也常列一串词让大家学。她的理由是：你想不到的东西，就没法向 AI 提出来。本页把这些词翻成中文，写清意思和用法。</p>
+
+<h2 id="start">怎么读</h2>
+<ul>
+  <li><strong>她的说法</strong>：她自创或常用的提示词说法，每个附一条可以直接改着用的提示词。</li>
+  <li><strong>词表</strong>：她在某条推文里列出、建议学的词。多数来自游戏设计、交互设计和形式化验证。</li>
+  <li>每一项都链接原帖。解释是本页作者写的，不代表她本人的说法。</li>
+</ul>
+<div class="search"><input id="filter" type="search" placeholder="搜索词、中文或用途，例如 并行、射击、测试" aria-label="搜索"></div>
+<p id="empty" class="empty">没有匹配的词。</p>
+
+<h2 id="latest">最近更新</h2>
+<p>2026-12-13：新增 <code>rageprompt</code>、<code>megacook</code>、<code>op spells</code>、<code>empirical(ly)</code>、<code>unstructured text is a liability</code>、<code>software factory</code>、<code>language as agent harness</code>、<code>coyote time</code>、<code>hitstop</code>、<code>impact frame</code>、<code>perceived latency</code>、<code>optimistic UI</code> 等 46 个。</p>
+
+<section id="coined" class="group-section">
+<h2>她的说法</h2>
+<article class="card">
+  <header><h3><code>rageprompt</code></h3><span class="full">狂暴提示词</span><span class="badge base"><a href="https://x.com/poteto/status/2131783153215766591" target="_blank" rel="noopener">2026-12-12 原帖</a></span></header>
+  <dl>
+    <dt>意思</dt><dd>用夸张、强硬的口吻给 agent 下极高的标准：同时开很多 agent、测到崩为止、证明不变量、不许只说「能跑」。</dd>
+    <dt>什么时候用</dt><dd>任务值得多花 token，你要的是穷尽检查，不是一个能用的初稿。</dd>
+    <dt>提示词示例</dt><dd><pre><code>这次往狠里做：并行开 5 个 agent 各写一版，留最好的删掉其余。把每个出过的 bug 写成属性测试。别跟我说「能跑」，启动程序实测给我看。</code></pre></dd>
+    <dt>要点</dt><dd>语气只是外壳，真正起作用的是里面具体的要求：几个版本、测到什么程度、怎么验证。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>megacook</code></h3><span class="full">大锅并行做</span><span class="badge base"><a href="https://x.com/poteto/status/2131783153215766591" target="_blank" rel="noopener">2026-12-12 原帖</a></span></header>
+  <dl>
+    <dt>意思</dt><dd>让一群 agent 并行做出同一个东西的多个版本，比较后只留最好的。</dd>
+    <dt>什么时候用</dt><dd>方向不确定，几种做法都可能对。</dd>
+    <dt>提示词示例</dt><dd><pre><code>megacook 一下：开 5 个 agent 并行做设置页，每个用不同的布局。做完按可用性打分，留第一名，删掉其余 4 个。</code></pre></dd>
+    <dt>要点</dt><dd>pstack 的 /arena 就是这个做法。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>op spells</code></h3><span class="full">超强法术</span><span class="badge base"><a href="https://x.com/poteto/status/2131849254553747496" target="_blank" rel="noopener">2026-12-12 原帖</a></span></header>
+  <dl>
+    <dt>意思</dt><dd>她提议把提示词改叫 op spells。OP 是游戏里的 overpowered（强得离谱），意思是写得好的提示词像一道超强法术。</dd>
+    <dt>什么时候用</dt><dd>这是一个说法，不是技巧。看到别人说 op spell，知道指的是很好用的提示词。</dd>
+    <dt>提示词示例</dt><dd><pre><code>分享一个 op spell：先列出 3 种方案，逐个评估，再选一个。</code></pre></dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>language as agent harness</code></h3><span class="full">语言就是 harness</span><span class="badge base"><a href="https://x.com/poteto/status/2130810986537885779" target="_blank" rel="noopener">2026-12-09 原帖</a></span></header>
+  <dl>
+    <dt>意思</dt><dd>你选的编程语言本身就在约束 agent：类型系统越严，agent 越难写出错误的代码。她因此在做一门新语言。</dd>
+    <dt>什么时候用</dt><dd>给 agent 写代码的项目选语言或选严格程度时。</dd>
+    <dt>提示词示例</dt><dd><pre><code>这个项目会大量用 agent 写代码。从类型严格程度、编译期检查、错误信息质量三方面，比较 TypeScript 严格模式、Rust、Go。</code></pre></dd>
+    <dt>要点</dt><dd>harness 指包在模型外面、规定它怎么工作的那一层。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>software factory</code></h3><span class="full">软件工厂（她认为已成空话）</span><span class="badge base"><a href="https://x.com/poteto/status/2130046873268334977" target="_blank" rel="noopener">2026-12-07 原帖</a></span></header>
+  <dl>
+    <dt>意思</dt><dd>她认为这个词被说得太泛，已经没有具体含义。她建议改谈具体技术：类型和模块边界、静态检查、测试、形式化方法、运行时检查、快速反馈循环，最后才是规则和 skill。</dd>
+    <dt>什么时候用</dt><dd>有人用「软件工厂」推销方案时，问一句：具体用了哪些技术？</dd>
+    <dt>提示词示例</dt><dd><pre><code>不要用「软件工厂」这个词。按代码结构、静态检查、测试、形式化方法、运行时检查、反馈循环 6 类，列出这个仓库已经有什么、缺什么。</code></pre></dd>
+    <dt>要点</dt><dd>她的核心观点：把 agent 的判断尽量换成确定的代码检查，结果更稳，也更省 token。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>unstructured text is a liability</code></h3><span class="full">说明文字是负担</span><span class="badge base"><a href="https://x.com/poteto/status/2128593148456898836" target="_blank" rel="noopener">2026-12-03 原帖</a></span></header>
+  <dl>
+    <dt>意思</dt><dd>仓库里写给 agent 的大段说明（AGENTS.md、规则、长文档）可能反而拖累模型。能用类型、lint、测试表达的约束，就写成代码。</dd>
+    <dt>什么时候用</dt><dd>你的 AGENTS.md、CLAUDE.md、skill 越写越长。</dd>
+    <dt>提示词示例</dt><dd><pre><code>检查仓库里所有写给 agent 的说明文字，把能写成类型、lint、测试的规则改写成代码。剩下的每条文字，用 eval 证明它真的提高了结果，否则删掉。</code></pre></dd>
+    <dt>要点</dt><dd>她的原话也建议跑 eval：有些说明文字会降低模型表现。</dd>
+  </dl>
+</article>
+<article class="card">
+  <header><h3><code>empirical(ly)</code></h3><span class="full">实证地</span><span class="badge base"><a href="https://x.com/poteto/status/2127183911050690606" target="_blank" rel="noopener">2026-11-29 原帖</a></span></header>
+  <dl>
+    <dt>意思</dt><dd>在提示词里加上 be empirical、prove empirically，要求 agent 用运行结果证明，不靠推理下结论。</dd>
+    <dt>什么时候用</dt><dd>agent 常说「应该没问题」，却没跑过。</dd>
+    <dt>提示词示例</dt><dd><pre><code>prove empirically：改完后实际跑一遍，把命令和输出贴出来，再下结论。</code></pre></dd>
+    <dt>要点</dt><dd>pstack 的 poteto-mode 也要求每个结论都附验证证据。</dd>
+  </dl>
+</article>
+</section>
+
+<section id="v-2128224903812006072" class="group-section">
+<h2>2026-12-02 的词表</h2>
+<p class="group-intro">她列了 12 个词，劝大家多学词：你想不到的东西，就没法向 AI 提出来。原话：<q>learn new words. you can only ask for what you can imagine</q>（<a href="https://x.com/poteto/status/2128224903812006072" target="_blank" rel="noopener">2026-12-02 原帖</a>）</p>
+<table class="vocab">
+  <tr><th>词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>coyote time</code><div class="zh">土狼时间</div></td><td>角色跑出平台边缘后的极短时间内，按跳跃仍然能跳起来。</td><td>让操作对人的反应慢半拍更宽容。</td></tr>
+  <tr class="vocab-row"><td><code>hitstop</code><div class="zh">顿帧</div></td><td>攻击命中的瞬间，画面停住几帧。</td><td>让打击感更强。</td></tr>
+  <tr class="vocab-row"><td><code>impact frame</code><div class="zh">冲击帧</div></td><td>命中那一帧换成夸张、高对比的画面，例如黑白反色。</td><td>强调关键的一击。</td></tr>
+  <tr class="vocab-row"><td><code>perceived latency</code><div class="zh">感知延迟</div></td><td>用户感觉到的等待时间，和实际耗时不同。</td><td>用骨架屏、即时反馈让等待显得更短。</td></tr>
+  <tr class="vocab-row"><td><code>optimistic UI</code><div class="zh">乐观更新</div></td><td>先在界面上显示操作成功，再等服务器确认，失败时回滚。</td><td>点赞、发消息这类操作立刻有反应。</td></tr>
+  <tr class="vocab-row"><td><code>graceful degradation</code><div class="zh">优雅降级</div></td><td>部分功能出故障时，其余功能照常可用。</td><td>例如图片服务挂了，页面仍显示文字。</td></tr>
+  <tr class="vocab-row"><td><code>progressive disclosure</code><div class="zh">渐进式披露</div></td><td>先只显示常用选项，高级选项需要时再展开。</td><td>减少界面上一次出现的信息量。</td></tr>
+  <tr class="vocab-row"><td><code>information scent</code><div class="zh">信息气味</div></td><td>链接和标签给用户的线索，帮用户判断点进去能不能找到想要的。</td><td>改导航文字和按钮名称时用。</td></tr>
+  <tr class="vocab-row"><td><code>liveness</code><div class="zh">活性</div></td><td>形式化验证里的一类性质：该发生的事最终一定会发生。</td><td>例如每个请求最终都会得到响应。</td></tr>
+  <tr class="vocab-row"><td><code>deadlock freedom</code><div class="zh">无死锁</div></td><td>系统不会卡在所有参与者都在互相等待的状态。</td><td>检查锁、队列、状态机的设计。</td></tr>
+  <tr class="vocab-row"><td><code>linearizability</code><div class="zh">线性一致性</div></td><td>并发操作的结果，看起来像按真实时间顺序一个个瞬间完成。</td><td>评估数据库和分布式存储的一致性。</td></tr>
+  <tr class="vocab-row"><td><code>vacuously true</code><div class="zh">空真</div></td><td>集合为空时，「所有元素都满足条件」自动成立。</td><td>提醒 agent：测试在空列表上永远通过，不能证明代码对。</td></tr>
+</table>
+</section>
+
+<section id="v-2131783153215766591" class="group-section">
+<h2>2026-12-12 的词表</h2>
+<p class="group-intro">她用游戏开发举例，写了 7 条「狂暴提示词」，又列了 28 个可以喊给 agent 群的游戏设计词。原话：<q>rageprompt like a super overlord</q>（<a href="https://x.com/poteto/status/2131783153215766591" target="_blank" rel="noopener">2026-12-12 原帖</a>）</p>
+<table class="vocab">
+  <tr><th>词</th><th>意思</th><th>用在哪</th></tr>
+  <tr class="vocab-row"><td><code>favor the shooter</code><div class="zh">射手优先</div></td><td>网络有延迟时，按开枪一方看到的画面判定是否命中。</td><td>联机射击游戏的命中判定。</td></tr>
+  <tr class="vocab-row"><td><code>bullet magnetism</code><div class="zh">子弹磁性</div></td><td>子弹打偏一点时，被轻微吸向目标。</td><td>一种不显眼的辅助瞄准。</td></tr>
+  <tr class="vocab-row"><td><code>hit confirmation</code><div class="zh">命中确认</div></td><td>命中时的音效、准星变化、伤害数字等反馈。</td><td>让玩家确定自己打中了。</td></tr>
+  <tr class="vocab-row"><td><code>sound occlusion</code><div class="zh">声音遮挡</div></td><td>墙和障碍物让声音变闷、变小。</td><td>玩家能靠声音判断敌人的位置。</td></tr>
+  <tr class="vocab-row"><td><code>audio prioritization</code><div class="zh">音频优先级</div></td><td>同时响的声音太多时，按重要程度决定播放哪些。</td><td>保证脚步声、警告声不被盖住。</td></tr>
+  <tr class="vocab-row"><td><code>silhouette readability</code><div class="zh">剪影可读性</div></td><td>只看轮廓就能认出角色或敌人类型。</td><td>角色设计和远距离识别。</td></tr>
+  <tr class="vocab-row"><td><code>air strafing</code><div class="zh">空中变向</div></td><td>在空中配合方向键和视角转动来改变方向，甚至加速。</td><td>让移动有技巧空间。</td></tr>
+  <tr class="vocab-row"><td><code>momentum preservation</code><div class="zh">动量保持</div></td><td>跳跃、落地、滑铲时保留原来的速度。</td><td>让移动连贯、有速度感。</td></tr>
+  <tr class="vocab-row"><td><code>input buffering</code><div class="zh">输入缓冲</div></td><td>上一个动作还没结束时提前按的键先存下来，动作一结束就执行。</td><td>连招和跳跃不会因为按早了而丢失。</td></tr>
+  <tr class="vocab-row"><td><code>the 40 second rule</code><div class="zh">40 秒规则</div></td><td>开放世界游戏的一条经验：玩家每隔约 40 秒就该遇到一件有意思的事。出处说法不一，这里只写常见含义。</td><td>检查地图里有没有空白、无聊的区域。</td></tr>
+  <tr class="vocab-row"><td><code>visual weenies</code><div class="zh">视觉地标</div></td><td>远处一个显眼的地标，吸引玩家自己走过去。weenie 是迪士尼乐园设计的说法，例如园区中央的城堡。</td><td>不用箭头也能引导玩家。</td></tr>
+  <tr class="vocab-row"><td><code>sightlines</code><div class="zh">视线</div></td><td>关卡里从某个位置能看到的范围和方向。</td><td>设计对枪位置和路线引导。</td></tr>
+  <tr class="vocab-row"><td><code>weight transfer</code><div class="zh">重心转移</div></td><td>加速、刹车、转弯时车身重量前后左右移动，影响抓地力。</td><td>让赛车操控更真实。</td></tr>
+  <tr class="vocab-row"><td><code>drift forgiveness</code><div class="zh">漂移容错</div></td><td>漂移时系统帮玩家稳住车，不容易失控。</td><td>降低漂移的上手难度。</td></tr>
+  <tr class="vocab-row"><td><code>active ragdolls</code><div class="zh">主动布娃娃</div></td><td>角色受物理影响倒下时，还会像有肌肉一样试图保持平衡。</td><td>让受击和摔倒更自然。</td></tr>
+  <tr class="vocab-row"><td><code>systemic interactions</code><div class="zh">系统性交互</div></td><td>几套规则互相作用，产生设计者没逐个写出的玩法，例如火点燃草地、电在水里传导。</td><td>让玩家有自由发挥的空间。</td></tr>
+  <tr class="vocab-row"><td><code>diegetic UI</code><div class="zh">叙事内界面</div></td><td>界面信息存在于游戏世界里，例如血量显示在角色身上的装备上。</td><td>减少屏幕上的叠加界面，增加沉浸感。</td></tr>
+  <tr class="vocab-row"><td><code>audio ducking</code><div class="zh">音频闪避</div></td><td>有对白或重要声音时，自动压低背景音乐。</td><td>保证对白听得清。</td></tr>
+  <tr class="vocab-row"><td><code>loot gradient</code><div class="zh">战利品梯度</div></td><td>越危险、越靠后的地方，掉落的东西越好。</td><td>用奖励推动玩家冒险。</td></tr>
+  <tr class="vocab-row"><td><code>variable ratio rewards</code><div class="zh">可变比率奖励</div></td><td>奖励在不确定的次数后出现，和老虎机的机制一样。</td><td>让人一直想再试一次，用时要注意成瘾问题。</td></tr>
+  <tr class="vocab-row"><td><code>pity timer</code><div class="zh">保底机制</div></td><td>连续很多次没拿到好东西时，保证下一次给。</td><td>防止运气太差的玩家放弃。</td></tr>
+  <tr class="vocab-row"><td><code>economy sink</code><div class="zh">货币回收</div></td><td>让游戏货币离开经济系统的途径，例如修理费、税、消耗品。</td><td>防止游戏里通货膨胀。</td></tr>
+  <tr class="vocab-row"><td><code>encumbrance</code><div class="zh">负重</div></td><td>背的东西越多，移动越慢。</td><td>逼玩家取舍带什么。</td></tr>
+  <tr class="vocab-row"><td><code>rubber banding</code><div class="zh">橡皮筋机制</div></td><td>落后的一方变快、领先的一方变慢，常见于赛车游戏。网络延迟导致角色被拉回原位，也叫这个名字。</td><td>让比赛保持紧张。</td></tr>
+  <tr class="vocab-row"><td><code>oneshot protection</code><div class="zh">秒杀保护</div></td><td>血量较高时，不会被一次攻击直接打死。</td><td>给玩家反应和逃跑的机会。</td></tr>
+  <tr class="vocab-row"><td><code>AI director</code><div class="zh">AI 导演</div></td><td>根据玩家当前的状态，动态调整敌人数量和游戏节奏。</td><td>让紧张和放松交替出现。</td></tr>
+  <tr class="vocab-row"><td><code>invisible tutorial</code><div class="zh">隐形教程</div></td><td>不弹说明文字，用关卡设计让玩家自己学会玩法。</td><td>例如第一关的布局逼玩家学会跳跃。</td></tr>
+</table>
+</section>
+
+<footer class="credit">
+  <p>原帖作者是 lauren（<a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto</a>），本页只引用短句并链接原帖。中文解释和提示词示例由 <a href="https://x.com/daveylan2" target="_blank" rel="noopener">Mike</a> 编写。本页每天检查一次她的新推文，有新词时更新。</p>
+</footer>
+</main>
+</div>
+
+<script>
+const filterInput = document.getElementById("filter");
+const emptyMessage = document.getElementById("empty");
+const items = [...document.querySelectorAll(".card, .vocab-row")];
+const groupSections = [...document.querySelectorAll(".group-section")];
+
+function applyFilter() {
+  const query = filterInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+  for (const item of items) {
+    const isMatch = !query || item.textContent.toLowerCase().includes(query);
+    item.style.display = isMatch ? "" : "none";
+    if (isMatch) visibleCount++;
+  }
+  for (const section of groupSections) {
+    const hasVisibleItem = [...section.querySelectorAll(".card, .vocab-row")].some((item) => item.style.display !== "none");
+    section.style.display = hasVisibleItem ? "" : "none";
+  }
+  emptyMessage.style.display = visibleCount ? "none" : "block";
+}
+
+filterInput.addEventListener("input", applyFilter);
+
+const tocLinks = [...document.querySelectorAll('nav.toc a[href^="#"]')];
+const tocTargets = tocLinks.map((link) => document.querySelector(link.getAttribute("href")));
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const index = tocTargets.indexOf(entry.target);
+    tocLinks.forEach((link, linkIndex) => link.classList.toggle("active", linkIndex === index));
+  }
+}, { rootMargin: "0px 0px -70% 0px" });
+tocTargets.forEach((target) => target && sectionObserver.observe(target));
+</script>
+</body>
+</html>
