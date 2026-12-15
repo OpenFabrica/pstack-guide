@@ -349,6 +349,7 @@ a { text-underline-offset: 3px; }
   <a href="#g-stack">技术栈词（只对生成代码的工具有效）</a>
   <a href="#g-anti">防「AI 味」的约束</a>
   <div class="group">同系列</div>
+  <a href="https://openfabrica.github.io/pstack-guide/motion-terms/">AI 动效提示词手册</a>
   <a href="https://openfabrica.github.io/pstack-guide/prompt-terms/">AI 提示词常用缩写手册</a>
   <a href="https://openfabrica.github.io/pstack-guide/poteto-words/">土豆姐新词手册</a>
   <a href="https://openfabrica.github.io/pstack-guide/">pstack skill 使用教程</a>
@@ -707,7 +708,7 @@ a { text-underline-offset: 3px; }
 </section>
 <section id="g-motion" class="group-section">
 <h2>动效</h2>
-<p class="group-intro">动效词在生成代码时很常用。时长和缓动方式要写具体。</p>
+<p class="group-intro">动效词在生成代码时很常用。时长和缓动方式要写具体。想看每种动效的演示，打开<a href="https://openfabrica.github.io/pstack-guide/motion-terms/">动效提示词手册</a>。</p>
 <table class="vocab">
   <tr><th>英文修饰词</th><th>意思</th><th>用在哪</th></tr>
   <tr class="vocab-row"><td><code>Ease-out transitions, 150–200ms duration</code></td><td>缓出过渡，150 到 200 毫秒</td><td>按钮、悬停、展开这类小动效的常用时长。</td></tr>
@@ -813,29 +814,40 @@ async function copyText(text) {
   }
 }
 
-function addCopyButton(source, isInline) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = isInline ? "copy-button inline" : "copy-button";
-  button.textContent = "复制";
+function bindCopyButton(button, source) {
   button.addEventListener("click", async () => {
-    await copyText(source.innerText.trim());
+    await copyText(source.textContent.trim());
     button.textContent = "已复制";
     button.classList.add("done");
     setTimeout(() => { button.textContent = "复制"; button.classList.remove("done"); }, 1600);
   });
-  if (isInline) source.after(button);
-  else source.parentNode.insertBefore(button, source);
+}
+
+function createCopyButton(source, className) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.textContent = "复制";
+  bindCopyButton(button, source);
+  return button;
 }
 
 for (const block of document.querySelectorAll("main pre")) {
+  const renderedButton = block.parentElement.querySelector(":scope > .copy-button");
+  if (renderedButton) {
+    bindCopyButton(renderedButton, block);
+    continue;
+  }
   const holder = document.createElement("div");
   holder.className = "copy-holder";
   block.replaceWith(holder);
-  holder.append(block);
-  addCopyButton(block, false);
+  holder.append(createCopyButton(block, "copy-button"), block);
 }
-for (const phrase of document.querySelectorAll(".vocab-row td:first-child code")) addCopyButton(phrase, true);
+for (const phrase of document.querySelectorAll(".vocab-row td:first-child code")) {
+  const renderedButton = phrase.parentElement.querySelector(":scope > .copy-button");
+  if (renderedButton) bindCopyButton(renderedButton, phrase);
+  else phrase.after(createCopyButton(phrase, "copy-button inline"));
+}
 </script>
 </body>
 </html>
